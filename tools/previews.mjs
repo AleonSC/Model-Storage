@@ -27,7 +27,10 @@ const args = process.argv.slice(2);
 const jobs = [];
 if (args[0] === '--only') jobs.push(['_only', args[1].split(','), 320]);
 else for (const p of [...new Set(Object.values(models).map(m => m.pack))])
-  if (!args.length || args.includes(p)) jobs.push([p, Object.keys(models).filter(n => models[n].pack === p), 190]);
+  if (!args.length || args.includes(p)) {
+    const all = Object.keys(models).filter(n => models[n].pack === p), n = Math.ceil(all.length / 110), step = Math.ceil(all.length / n / 8) * 8;
+    for (let i = 0; i < n; i++) jobs.push([n > 1 ? `${p}_${i + 1}` : p, all.slice(i * step, (i + 1) * step), 190]);
+  }
 
 const browser = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage();

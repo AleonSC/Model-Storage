@@ -540,3 +540,46 @@ def model(tags="", v=None, pivot="base", limit=6000):
             REGISTRY[name] = dict(pack=pack, fn=fn, kw=kw, tags=tags.split(), pivot=pivot, limit=limit)
         return fn
     return deco
+
+
+def curve(pts, times=2, loop=False):
+    """Round off a path (list of points) by cutting its corners; use before tube()."""
+    p = np.asarray(pts, float)
+    for _ in range(times):
+        q = np.roll(p, -1, 0) if loop else p[1:]
+        a = p if loop else p[:-1]
+        cut = np.stack([a * .75 + q * .25, a * .25 + q * .75], 1).reshape(-1, p.shape[1])
+        p = cut if loop else np.vstack([p[:1], cut[1:-1], p[-1:]])
+    return p
+
+
+def wrap(m, r):
+    """Bend a flat mesh that faces +Z (such as text) around a cylinder of radius r; its z=0 plane lands on the surface."""
+    return m.map(lambda x, y, z: (math.sin(x / r) * (r + z), y, math.cos(x / r) * (r + z)))
+
+
+def convex(points):
+    """Convex solid around a few points (dice, cut gems). Meant for up to about 40 points."""
+    import itertools
+    p = np.asarray(points, float)
+    faces = {}
+    for a, b, c in itertools.combinations(range(len(p)), 3):
+        n = np.cross(p[b] - p[a], p[c] - p[a])
+        k = np.linalg.norm(n)
+        if k < 1e-12:
+            continue
+        d = (p - p[a]) @ (n / k)
+        s = np.abs(p).max() * 1e-6
+        if d.max() < s or d.min() > -s:
+            faces[tuple(np.flatnonzero(np.abs(d) < s))] = n / k
+    f = []
+    mid = p.mean(0)
+    for ids, n in faces.items():
+        q = p[list(ids)]
+        c = q.mean(0)
+        n = n if (c - mid) @ n > 0 else -n
+        u = (q[0] - c) / np.linalg.norm(q[0] - c)
+        w = np.cross(n, u)
+        o = [ids[i] for i in np.argsort([math.atan2((r - c) @ w, (r - c) @ u) for r in q])]
+        f += [(o[0], o[i], o[i + 1]) for i in range(1, len(o) - 1)]
+    return Mesh(p, f)
