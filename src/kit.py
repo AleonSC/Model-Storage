@@ -542,6 +542,31 @@ def model(tags="", v=None, pivot="base", limit=6000):
     return deco
 
 
+def frames(P, ups=None, loop=False):
+    """(right, up, forward) unit vectors along a 3D path; ups = one up vector or one per point."""
+    P = np.array(P, float)
+    unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-9)
+    if loop:
+        T = unit(np.roll(P, -1, 0) - np.roll(P, 1, 0))
+    else:
+        T = np.zeros_like(P)
+        T[1:-1] = unit(unit(P[2:] - P[1:-1]) + unit(P[1:-1] - P[:-2]))
+        for i, j in ((0, 1), (-1, -2)):  # exact tangents on arcs, so tiles join cleanly
+            c = unit((P[j] - P[i]) * (1 if i == 0 else -1))
+            T[i] = c if len(P) == 2 else 2 * (c @ T[j]) * c - T[j]
+    U = np.broadcast_to(np.array((0, 1, 0) if ups is None else ups, float), P.shape)
+    R = unit(np.cross(U, T))
+    return R, np.cross(T, R), T
+
+
+def sweep(P, prof, ups=None, loop=False):
+    """Run the closed 2D profile [(right, up), ...] along a 3D path: roads, rails, rivers, gutters."""
+    R, U, _ = frames(P, ups, loop)
+    P = np.array(P, float)
+    m = loft([[tuple(P[i] + R[i] * x + U[i] * y) for x, y in prof] for i in range(len(P))], loop=loop)
+    return m if m.volume() > 0 else Mesh(m.v, m.f[:, ::-1], m.col, m.sm)
+
+
 def curve(pts, times=2, loop=False):
     """Round off a path (list of points) by cutting its corners; use before tube()."""
     p = np.asarray(pts, float)
