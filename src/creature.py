@@ -58,3 +58,25 @@ def shrink(o, s):
     q.nodes = [(n, m.sc(s) if m else m, tuple(x * s for x in p), pa) for n, m, p, pa in o.nodes]
     q.anims = {a: {n: [(k[0], k[1], tuple(x * s for x in k[2])) if len(k) > 2 else k for k in ks] for n, ks in t.items()} for a, t in o.anims.items()}
     return q
+
+
+def hair(style, c):
+    """Hair for a 1.8 m person, in model space: short long bun pony spiky mohawk afro bald."""
+    base = dome(.142, 9, 3, .15).at(0, 1.665, -.012) + box(.27, .12, .12, .03).at(0, 1.56, -.085)
+    if style == "short":
+        top = base + box(.155, .05, .05, .02).at(0, 1.72, .106)
+    elif style == "long":
+        top = base + box(.28, .38, .1, .04, .85).at(0, 1.33, -.1) + box(.05, .3, .1, .02).at(.128, 1.4, -.03).mx() + box(.155, .05, .05, .02).at(0, 1.725, .106)
+    elif style == "bun":
+        top = base + ico(.075, 1).at(0, 1.80, -.09) + box(.155, .04, .05, .015).at(0, 1.735, .108)
+    elif style == "pony":
+        top = base + tube([(0, 1.72, -.13), (0, 1.70, -.22), (0, 1.52, -.24), (0, 1.36, -.2)], [.035, .055, .05, .012], 6) + box(.155, .04, .05, .015).at(0, 1.735, .108)
+    elif style == "spiky":
+        top = base + sum(cone(.05, .15, 5).rx(a).rz(b).at(math.sin(math.radians(-b)) * .1, 1.77, math.sin(math.radians(a)) * .1) for a, b in ((0, 0), (40, 0), (-40, 0), (0, 40), (0, -40), (35, 35), (35, -35), (-35, 35), (-35, -35)))
+    elif style == "mohawk":
+        top = extrude([(.12, 1.72), (.13, 1.86), (.03, 1.94), (-.1, 1.9), (-.17, 1.76), (-.14, 1.6), (0, 1.74)], .04, .01).ry(-90)
+    elif style == "afro":
+        top = ico(.21, 1).at(0, 1.73, -.05)
+    elif style == "bald":
+        return Mesh()
+    return top.c(c)

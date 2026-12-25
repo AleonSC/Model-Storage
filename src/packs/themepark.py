@@ -185,7 +185,8 @@ def ride(k):
         for i in range(6):
             a = i * math.tau / 6
             x, z = math.sin(a) * 2.35, math.cos(a) * 2.35
-            m = Mesh(cup.v, cup.f, [("pink", "sky", "yellow", "mint", "lavender", "orange")[i] if c == "pink" else c for c in cup.col], cup.sm) if isinstance(cup.col, list) else cup
+            new = SLOT[("pink", "sky", "yellow", "mint", "lavender", "orange")[i]]
+            m = Mesh(cup.v, cup.f, np.where(cup.col == SLOT["pink"], new, cup.col), cup.sm)
             o.node(f"cup_{i + 1}", m.at(x, .3, z), (x, 0, z), "disc")
             an[f"cup_{i + 1}"] = [(j * .75, (0, -90 * j, 0)) for j in range(13)]
         return o.anim("turn", an)

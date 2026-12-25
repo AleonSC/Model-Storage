@@ -49,7 +49,7 @@ def greek(k):
         return (sum(cyl(.31, .85, 12).at(0, -.42, 0).rx(90).ry(a).at(x, .31, z) for a, x, z in ((4, 0, -1), (-6, .06, 0), (14, -.08, 1.05)))).c("marble") + box(.86, .22, .86).rx(70).at(.1, .3, 1.75).c("stone_light")
     if k == "arch_triumph":
         A = [(math.cos(a) * 1.3, 3 + math.sin(a) * 1.3) for a in np.linspace(0, math.pi, 13)]
-        return flip(extrude([(1.3, 0), (3, 0), (3, 5.4), (-3, 5.4), (-3, 0), (-1.3, 0)] + A[::-1], 2)).c("cream") + box(6.5, .3, 2.4).at(0, 5.4, 0).c("stone_light") + box(6, 1.3, 1.9).at(0, 5.7, 0).c("cream") + box(6.4, .2, 2.3).at(0, 7, 0).c("stone_light") + (column(4.8, .24, "marble", "corinthian", 8).at(2.15, .3, 1.15) + box(.9, .3, .8).at(2.15, 0, 1.2).c("stone_light")).mx().mz() + text("VICTORIA", .6, .05).at(0, 6.0, .95).c("brass") + torus(1.4, .12, 14, 5, arc=180).rx(90).map(lambda x, y, z: (x, abs(y), z)).at(0, 3, 1.0).c("stone_light")
+        return flip(extrude([(1.3, 0), (3, 0), (3, 5.4), (-3, 5.4), (-3, 0), (-1.3, 0)] + A[::-1], 2)).c("cream") + box(6.5, .3, 2.4).at(0, 5.4, 0).c("stone_light") + box(6, 1.3, 1.9).at(0, 5.7, 0).c("cream") + box(6.4, .2, 2.3).at(0, 7, 0).c("stone_light") + (column(4.8, .24, "marble", "corinthian", 8).at(2.15, .3, 1.15) + box(.9, .3, .8).at(2.15, 0, 1.2).c("stone_light")).mx().mz() + text("VICTORIA", .6, .05).at(0, 6.0, .95).c("brass") + torus(1.4, .12, 14, 5, arc=180).rx(90).rz(90).at(0, 3, 1.0).c("stone_light")
     if k == "aqueduct":
         def arc_(r, y0, h):
             return [(math.cos(a) * r, y0 + math.sin(a) * r) for a in np.linspace(math.pi, 0, 11)]
@@ -424,7 +424,7 @@ def tribal(k):
     if k == "hut_tribal":
         return cyl(1.7, 1.6, 14).c("wood_light") + sum(box(.05, 1.6, .04).at(0, 0, 1.71).ry(a) for a in range(20, 350, 15)).c("wood") + sum(cone(2.5 - i * .55, 1.0, 14).at(0, 1.45 + i * .55, 0).c("straw" if i % 2 else "wheat") for i in range(4)) + box(.8, 1.3, .1).at(0, 0, 1.68).c("black") + tribal("mask_tribal").at(0, 1.35, 1.85) + (rod((.55, 0, 1.75), (.55, 1.5, 1.75), .05, 5)).mx().c("wood_dark")
     if k == "hut_mud":
-        return lathe([(1.5, 0), (1.55, .6), (1.25, 1.4), (.6, 1.95), (0, 2.1)], 14).c("clay") + extrude([(-.4, 0), (.4, 0), (.4, .8), (.2, 1.1), (-.2, 1.1), (-.4, .8)], .3).at(0, 0, 1.45).c("black") + torus(.5, .1, 12, 5, arc=180).rx(90).map(lambda x, y, z: (x, abs(y) * 1.4, z)).at(0, .5, 1.6).c("sandstone") + sum(rod((math.sin(a) * 1.2, 1.35, math.cos(a) * 1.2), (math.sin(a) * 1.6, 1.4, math.cos(a) * 1.6), .035, 4) for a in np.linspace(.6, 5.7, 10)).c("wood_dark") + sum(extrude([(-.1, 0), (.1, 0), (0, .16)], .02).at(0, .75, 1.55).ry(a) for a in range(40, 330, 24)).c("cream")
+        return lathe([(1.5, 0), (1.55, .6), (1.25, 1.4), (.6, 1.95), (0, 2.1)], 14).c("clay") + extrude([(-.4, 0), (.4, 0), (.4, .8), (.2, 1.1), (-.2, 1.1), (-.4, .8)], .3).at(0, 0, 1.45).c("black") + torus(.5, .1, 12, 5, arc=180).rx(90).rz(90).sc(1, 1.4, 1).at(0, .5, 1.6).c("sandstone") + sum(rod((math.sin(a) * 1.2, 1.35, math.cos(a) * 1.2), (math.sin(a) * 1.6, 1.4, math.cos(a) * 1.6), .035, 4) for a in np.linspace(.6, 5.7, 10)).c("wood_dark") + sum(extrude([(-.1, 0), (.1, 0), (0, .16)], .02).at(0, .75, 1.55).ry(a) for a in range(40, 330, 24)).c("cream")
     if k in ("stonehenge", "dolmen", "standing_stone"):
         st = lambda i: box(.8, 2.2, .45, .06).jit(.05, i).c("stone" if i % 2 else "stone_light")
         if k == "standing_stone":

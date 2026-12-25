@@ -1,5 +1,5 @@
 """Low-poly people, heroes and monsters, about 1.8 m tall. Every one has separate jointed parts (torso, head, arm_/forearm_/leg_/shin_ l and r) and walk, run, idle, attack, jump, wave, sit and die animations. Hold an item by parenting it to forearm_r."""
-from creature import shrink
+from creature import hair, shrink
 from kit import *
 
 
@@ -25,27 +25,6 @@ def animate(o, zombie=False):
     o.anim("wave", {"arm_r": [(0, z), (.3, (0, 0, -140)), (1.5, (0, 0, -140)), (1.8, z)], "forearm_r": [(0, z), (.3, (0, 0, -10)), (.6, (0, 0, 35)), (.9, (0, 0, -10)), (1.2, (0, 0, 35)), (1.5, (0, 0, -10)), (1.8, z)], "head": [(0, z), (.3, (0, 0, 6)), (1.5, (0, 0, 6)), (1.8, z)]})
     o.anim("sit", {"hips": [(0, z, (0, -.42, 0)), (2, z, (0, -.42, 0))], "leg_l": [(0, (-88, 0, 0)), (2, (-88, 0, 0))], "leg_r": [(0, (-88, 0, 0)), (2, (-88, 0, 0))], "shin_l": [(0, (86, 0, 0)), (2, (86, 0, 0))], "shin_r": [(0, (86, 0, 0)), (2, (86, 0, 0))], "arm_l": [(0, (-30, 0, 4)), (2, (-30, 0, 4))], "arm_r": [(0, (-30, 0, -4)), (2, (-30, 0, -4))], "forearm_l": [(0, (-40, 0, 0)), (2, (-40, 0, 0))], "forearm_r": [(0, (-40, 0, 0)), (2, (-40, 0, 0))]})
     return o.anim("die", {"hips": [(0, z, z), (.3, (-15, 0, 0), (0, -.1, 0)), (.7, (-90, 0, 0), (0, -.78, -.2)), (2, (-90, 0, 0), (0, -.78, -.2))], "arm_l": [(0, z), (.5, (-60, 0, 40)), (.8, (-10, 0, 55)), (2, (-10, 0, 55))], "arm_r": [(0, z), (.5, (-60, 0, -40)), (.8, (-10, 0, -45)), (2, (-10, 0, -45))], "shin_l": [(0, z), (.4, (40, 0, 0)), (.8, (12, 0, 0)), (2, (12, 0, 0))]})
-
-
-def hair(style, c):
-    base = dome(.142, 9, 3, .15).at(0, 1.665, -.012) + box(.27, .12, .12, .03).at(0, 1.56, -.085)
-    if style == "short":
-        top = base + box(.24, .05, .06, .02).at(0, 1.72, .11)
-    elif style == "long":
-        top = base + box(.28, .38, .1, .04, .85).at(0, 1.33, -.1) + box(.05, .3, .1, .02).at(.128, 1.4, -.03).mx() + box(.22, .05, .05, .02).at(.02, 1.73, .11)
-    elif style == "bun":
-        top = base + ico(.075, 1).at(0, 1.80, -.09) + box(.24, .04, .05, .015).at(0, 1.735, .11)
-    elif style == "pony":
-        top = base + tube([(0, 1.72, -.13), (0, 1.70, -.22), (0, 1.52, -.24), (0, 1.36, -.2)], [.035, .055, .05, .012], 6) + box(.24, .04, .05, .015).at(0, 1.735, .11)
-    elif style == "spiky":
-        top = base + sum(cone(.05, .15, 5).rx(a).rz(b).at(math.sin(math.radians(-b)) * .1, 1.77, math.sin(math.radians(a)) * .1) for a, b in ((0, 0), (40, 0), (-40, 0), (0, 40), (0, -40), (35, 35), (35, -35), (-35, 35), (-35, -35)))
-    elif style == "mohawk":
-        top = extrude([(.12, 1.72), (.13, 1.86), (.03, 1.94), (-.1, 1.9), (-.17, 1.76), (-.14, 1.6), (0, 1.74)], .04, .01).ry(-90)
-    elif style == "afro":
-        top = ico(.21, 1).at(0, 1.73, -.05)
-    elif style == "bald":
-        return Mesh()
-    return top.c(c)
 
 
 BEARD = extrude([(-.1, .06), (.1, .06), (.09, -.06), (0, -.13), (-.09, -.06)], .07, .015).at(0, 1.56, .1)
