@@ -2,10 +2,6 @@
 from kit import *
 
 
-def flip(q):
-    return q if q.volume() > 0 else Mesh(q.v, q.f[:, ::-1], q.col, q.sm)
-
-
 def poly(P, d=.05, b=0):
     a = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(P, P[1:] + P[:1]))
     return extrude(P if a > 0 else P[::-1], d, b)

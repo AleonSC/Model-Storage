@@ -3,10 +3,6 @@ from font import text
 from kit import *
 
 
-def flip(q):
-    return q if q.volume() > 0 else Mesh(q.v, q.f[:, ::-1], q.col, q.sm)
-
-
 def poly(P, d=.16, b=.02):
     """Extrude an outline given in either winding order."""
     a = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(P, P[1:] + P[:1]))

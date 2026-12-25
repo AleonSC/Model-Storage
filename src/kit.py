@@ -563,7 +563,11 @@ def sweep(P, prof, ups=None, loop=False):
     """Run the closed 2D profile [(right, up), ...] along a 3D path: roads, rails, rivers, gutters."""
     R, U, _ = frames(P, ups, loop)
     P = np.array(P, float)
-    m = loft([[tuple(P[i] + R[i] * x + U[i] * y) for x, y in prof] for i in range(len(P))], loop=loop)
+    return flip(loft([[tuple(P[i] + R[i] * x + U[i] * y) for x, y in prof] for i in range(len(P))], loop=loop))
+
+
+def flip(m):
+    """Turn a solid right side out if its faces came out reversed (after loft or extrude of a clockwise outline)."""
     return m if m.volume() > 0 else Mesh(m.v, m.f[:, ::-1], m.col, m.sm)
 
 

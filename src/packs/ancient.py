@@ -3,10 +3,6 @@ from font import text
 from kit import *
 
 
-def flip(q):
-    return q if q.volume() > 0 else Mesh(q.v, q.f[:, ::-1], q.col, q.sm)
-
-
 def column(h, r, c="marble", kind="doric", n=12):
     """Classical column standing at the origin."""
     m = box(r * 2.7, h * .035, r * 2.7).c(c) + torus(r * 1.08, r * .16, n, 5).at(0, h * .05, 0).c(c)
