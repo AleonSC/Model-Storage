@@ -1,4 +1,5 @@
 """Low-poly people, heroes and monsters, about 1.8 m tall. Every one has separate jointed parts (torso, head, arm_/forearm_/leg_/shin_ l and r) and walk, run, idle, attack, jump, wave, sit and die animations. Hold an item by parenting it to forearm_r."""
+from creature import shrink
 from kit import *
 
 
@@ -85,7 +86,7 @@ def human(skin="skin1", shirt="blue", pants="navy", shoes="wood_dark", hr="hair_
         o.node(f"leg_{n}", fl(th.at(hx, 0, 0) + split(ex["leg"], .48, True)), (q * hx, .9, 0), "hips")
         o.node(f"shin_{n}", fl(sh.at(hx, 0, 0) + split(ex["leg"], .48, False)), (q * (hx + .004), .48, 0), f"leg_{n}")
     animate(o, zombie)
-    return resize(o, s) if s != 1 else o
+    return shrink(o, s) if s != 1 else o
 
 
 def _part(m, keep):
@@ -93,13 +94,6 @@ def _part(m, keep):
         return m
     k = np.array([keep(c) for c in m.v[m.f].mean(1)])
     return Mesh(m.v, m.f[k], m.col[k], m.sm[k]) if k.any() else Mesh()
-
-
-def resize(o, s):
-    q = Obj(o.body.sc(s) if o.body else o.body)
-    q.nodes = [(n, m.sc(s) if m else m, tuple(x * s for x in p), pa) for n, m, p, pa in o.nodes]
-    q.anims = {a: {n: [(k[0], k[1], tuple(x * s for x in k[2])) if len(k) > 2 else k for k in ks] for n, ks in t.items()} for a, t in o.anims.items()}
-    return q
 
 
 # accessories, all in model space of a 1.8 m person -------------------------------

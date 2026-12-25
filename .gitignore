@@ -1,4 +1,4 @@
 node_modules/
 __pycache__/
 export/
-previews/_only.jpg
+previews/_only*.jpg

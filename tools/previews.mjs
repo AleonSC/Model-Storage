@@ -1,7 +1,7 @@
 // Render a contact sheet per pack into previews/<pack>.jpg
 //   cd tools && npm install && node previews.mjs [pack ...]
 //   node previews.mjs --only sword_iron,chest   -> previews/_only.jpg (bigger cells)
-//   node previews.mjs --anim hero_knight        -> previews/_only.jpg (8 frames of every clip)
+//   node previews.mjs --anim hero_knight        -> previews/_only_anim.jpg (8 frames of every clip)
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import http from 'node:http';
@@ -38,7 +38,7 @@ fs.mkdirSync(root + '/previews', { recursive: true });
 if (args[0] === '--anim') {
   jobs.length = 0;
   const n = args[1], url = await page.evaluate(([u, c]) => window.frames8(u, c), [`/packs/${models[n].pack}/${n}.glb`, 190]);
-  fs.writeFileSync(`${root}/previews/_only.jpg`, Buffer.from(url.split(',')[1], 'base64'));
+  fs.writeFileSync(`${root}/previews/_only_anim.jpg`, Buffer.from(url.split(',')[1], 'base64'));
 }
 for (const [name, list, cell] of jobs) {
   const url = await page.evaluate(([l, c]) => window.sheet(l, c), [list.map(n => [n, `/packs/${models[n].pack}/${n}.glb`]), cell]);
