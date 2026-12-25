@@ -20,3 +20,5 @@ Then commit and push `Assets/Models` to share them.
 - Only what is visible in Blender is imported. Cameras, lights and hidden objects are left out.
 - Base colour and normal textures connect automatically. Other maps (roughness, metallic…) are copied too, but need assigning by hand.
 - Each model is one folder, `Assets/Models/<Game>/<Model>/`: the FBX, `Textures/`, its catalog card (`.asset`), and the original `.blend` with textures packed in, under `Source~/` (hidden from Unity's Project window).
+- The 731 models from our earlier games come with materials already set up, in `Materials/`. 190 of them have no `.blend`, because their game only kept the FBX.
+- Their `.blend` files were saved with Blender 5.3. Use that version or newer to edit or rebuild them.
