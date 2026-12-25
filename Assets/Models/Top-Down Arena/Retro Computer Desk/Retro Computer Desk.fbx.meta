@@ -1,0 +1,372 @@
+fileFormatVersion: 2
+guid: e61eac7c07a94e46360b9a9e01600092
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk Rack disk body
+    second: {fileID: 2100000, guid: ecdc179dce6d93a01466d5c1ddcb892b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk Rack disk body.001
+    second: {fileID: 2100000, guid: 3d648c3faa503d077a30e0afd8dd238a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk aluminium
+    second: {fileID: 2100000, guid: 5c3d9556c974e376726b9992ead7b8ef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk backlight
+    second: {fileID: 2100000, guid: 8e0b3d13e56863a241f668e3824c57c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk badge
+    second: {fileID: 2100000, guid: 90d33201b22674007281abe6e4bb8f37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk cabinet
+    second: {fileID: 2100000, guid: 402069afc5532e49f43dbdd82f009e70, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk cap
+    second: {fileID: 2100000, guid: 6376e8e0056b01b4f8c3ff4f6b204878, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk cap.001
+    second: {fileID: 2100000, guid: 6b6530f4a6de3dd0d1d54f2ccb15b1be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk core
+    second: {fileID: 2100000, guid: 780412cb811e29ccd025e3960191db99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk desk edge
+    second: {fileID: 2100000, guid: 6642c066b3d187a11c99c28ac7255e60, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk desk top
+    second: {fileID: 2100000, guid: adaa511c0e0d6b94daf2dd0c22640894, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk dpower
+    second: {fileID: 2100000, guid: 01a43db1e7c24f353dec808a3219908a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk gap
+    second: {fileID: 2100000, guid: a6e04cfd42356dd3454fad0ffb1d322f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk gasket
+    second: {fileID: 2100000, guid: cee972c8dc815e3bd852bd696ec3d5f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk glass
+    second: {fileID: 2100000, guid: e40251ec65dd7bf216efcacbbae15fe7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk hole
+    second: {fileID: 2100000, guid: c74f3d605271660ac963655f0d703501, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk inner
+    second: {fileID: 2100000, guid: d438f83493810080dbdf3509290aa0c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk kb board
+    second: {fileID: 2100000, guid: a01a25d909d6b66128ab288b66467b05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk klight
+    second: {fileID: 2100000, guid: 18bcd88db61a220fa8b59016f4234643, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk knob mark
+    second: {fileID: 2100000, guid: 1755cf8b9fab1a396a14d3b1c4a619db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk label
+    second: {fileID: 2100000, guid: 1ec9e81e79cd686f3cf1c539c9a3bab2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk label.001
+    second: {fileID: 2100000, guid: b5ff973f72bb4ac2947a96b45e09619f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk label.002
+    second: {fileID: 2100000, guid: 75931a8756f162d18011ffba1c6a03b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk ladder off
+    second: {fileID: 2100000, guid: 8f3a75c8902877623f0dc020604b69fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk ladder on
+    second: {fileID: 2100000, guid: 12bb40eabe0959c5494f3e7808ae000f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk lip
+    second: {fileID: 2100000, guid: 8f875e4c03c22c9b7cd5aaf3a190cc83, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk mat
+    second: {fileID: 2100000, guid: ae8d4f900ec4f33d4e3edbc6b65e92b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk mouse grey
+    second: {fileID: 2100000, guid: 7f9e687ef121983f617061e138f76eef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk phone
+    second: {fileID: 2100000, guid: 440ec4702c76b08731f046ea92ba5f0a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk phonescreen
+    second: {fileID: 2100000, guid: 005718845edaabd820ca34b4ca87798c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk pipe
+    second: {fileID: 2100000, guid: 86298018722bdcd485abb17ee6ac0329, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk power
+    second: {fileID: 2100000, guid: 0cbe78e8de129192484f8ab03ac1cb36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk rack base2
+    second: {fileID: 2100000, guid: 4acb4f874f825f6b9379237ca4da47c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk read
+    second: {fileID: 2100000, guid: e3eff05435e521a183dbadef865e12d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk ready
+    second: {fileID: 2100000, guid: 20c8882c0d697628b8f0dc4bbafd75e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk recess
+    second: {fileID: 2100000, guid: 1a9e3b21a7684d92363707526f0d9611, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk rrim
+    second: {fileID: 2100000, guid: e0da7821d76dda0356994a878645c361, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk runder
+    second: {fileID: 2100000, guid: 321d9c7c1c7aafef3986ad8af27a739d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk shell
+    second: {fileID: 2100000, guid: 049b9cc1313bc0da42c1d65b9d1b9bac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk shutter
+    second: {fileID: 2100000, guid: 727f5f4feb86718c79bb2a1990ff3540, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk sleeve
+    second: {fileID: 2100000, guid: 110f16bb2fe3c7785e587264e2e9e95a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk slot
+    second: {fileID: 2100000, guid: bd91ac284578ef68488b76ee2bfabe51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk smoke
+    second: {fileID: 2100000, guid: 2179f2cbb9d09e8eae9dd6daa868c28c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk strip
+    second: {fileID: 2100000, guid: 26aaf07e320667a4946e0df9f86e4c43, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk stripe
+    second: {fileID: 2100000, guid: 690439e862bbe47c987aba0f077e8687, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk stripe.001
+    second: {fileID: 2100000, guid: 43f4dabe6704f9722089d7fd09e73d63, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk stripe.002
+    second: {fileID: 2100000, guid: 200692a9f456e4614041414f9acc9473, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk stripe.003
+    second: {fileID: 2100000, guid: 632a98a021ebd3bbfc4acda36d682a82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk thread
+    second: {fileID: 2100000, guid: 4079d48d1e0f93b0164cdfc57f2db5e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk trim
+    second: {fileID: 2100000, guid: 2a08c63c4accaebe983bf3e06bade776, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Desk turned
+    second: {fileID: 2100000, guid: 1fcf6796f4ec1b1c9d6c92af34ecc861, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 0
+    importVisibility: 0
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 0
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 0
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}

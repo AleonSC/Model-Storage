@@ -1,0 +1,657 @@
+fileFormatVersion: 2
+guid: ad587acb8bf51efa0ed823fdd26698e5
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Black iron
+    second: {fileID: 2100000, guid: f6ae1d9c8c9c97b7ac70367582e124f0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dark wood
+    second: {fileID: 2100000, guid: ebb623e130e5cb45e75b8d12340c8022, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Door stone
+    second: {fileID: 2100000, guid: a0bd6d996d6b47629673ecf8cf039c56, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 1.1
+    second: {fileID: 2100000, guid: 331adddeecc2ea6fcfa3d41cfd99070a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 1.2
+    second: {fileID: 2100000, guid: c1644214904029fedab8c85fa2336694, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 1.3
+    second: {fileID: 2100000, guid: dd900d64b1b0be32c099905754e0d20a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 1.4
+    second: {fileID: 2100000, guid: 7b70856d160acf86c8ded2ef25b65f6b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 1.5
+    second: {fileID: 2100000, guid: b6eea4c803dc96ce9728c052b0fbc6d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 1.6
+    second: {fileID: 2100000, guid: 3a08510ec1ba27bcff2224a28569984d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 1.7
+    second: {fileID: 2100000, guid: 2aa2c8d69cf59fc0d3475bc4448152dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 1.8
+    second: {fileID: 2100000, guid: 83e75eaa68b95b2ffd43de92b4f0548d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 1.9
+    second: {fileID: 2100000, guid: 9789e0e8afff48469094c9cdc34f1cdb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 10.1
+    second: {fileID: 2100000, guid: 809f93ed5f2d0ad05037d5e09cb84479, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 10.2
+    second: {fileID: 2100000, guid: d9c08cdbe3fb7f8512484f37778cc9e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 10.3
+    second: {fileID: 2100000, guid: 8bd0b95c33d0c556f41b52462812e9bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 10.4
+    second: {fileID: 2100000, guid: fe83370e74729fc49d1cacdd0d6110a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 10.5
+    second: {fileID: 2100000, guid: c9da64dc9ebc026740794154a5552d9d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 10.6
+    second: {fileID: 2100000, guid: 9b9630b007aef3dfd1ff495c41dfd879, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 10.7
+    second: {fileID: 2100000, guid: afccbe3007610db2eba8e76f71d3d3d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 10.8
+    second: {fileID: 2100000, guid: a7e9c09bb54e47bd71d67354e5761f35, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 10.9
+    second: {fileID: 2100000, guid: 4f6ed583d026668d8447141ffedf4ebf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 2.1
+    second: {fileID: 2100000, guid: 408b68482816ede5b60b1d455db63874, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 2.2
+    second: {fileID: 2100000, guid: 886f312769ac52e921e8c92d65b777ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 2.3
+    second: {fileID: 2100000, guid: e1b9e434757d618f335d7558f6d75f1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 2.4
+    second: {fileID: 2100000, guid: 62edf947fb8ecd1d6693e040aec7299c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 2.5
+    second: {fileID: 2100000, guid: 0f4c50ff63bf15b63cd1ce9388b35781, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 2.6
+    second: {fileID: 2100000, guid: 43d596c4e035ad7e6cd673ab45ada52d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 2.7
+    second: {fileID: 2100000, guid: 7758bac55af8f4fa4e9e324444f1624b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 2.8
+    second: {fileID: 2100000, guid: b568b36a8de34c8f828fbc9c41b01410, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 2.9
+    second: {fileID: 2100000, guid: ae029e1cfc0a6f80df3c1d66cf38f1e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 3.1
+    second: {fileID: 2100000, guid: 6bc614d21520cccf2fe19b915644b475, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 3.2
+    second: {fileID: 2100000, guid: 4ecd2f6ff6feb01e8eb4791dd87baa45, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 3.3
+    second: {fileID: 2100000, guid: 286e4f1fcad2e43831ccc72e47980bc4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 3.4
+    second: {fileID: 2100000, guid: e70a1992b91af836a6090149073a4429, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 3.5
+    second: {fileID: 2100000, guid: 50c2d16d8b8cadcc1772cdd25e80cb3e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 3.6
+    second: {fileID: 2100000, guid: 6da2bc25141c853e843298391f75f328, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 3.7
+    second: {fileID: 2100000, guid: f72e9ff1ec4df18c321a8455c60049e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 3.8
+    second: {fileID: 2100000, guid: bff662133b822113780f9280d8e3cb73, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 3.9
+    second: {fileID: 2100000, guid: 0ea0bc0c828cdc8ab0837df14646bc9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 4.1
+    second: {fileID: 2100000, guid: f780d58c1cb6ea3bd6bdd98feb745e15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 4.2
+    second: {fileID: 2100000, guid: 8d18eb6c579f3fe67157815d6a4f78ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 4.3
+    second: {fileID: 2100000, guid: 8d0822c678705ac21ca7184797a57259, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 4.4
+    second: {fileID: 2100000, guid: 503a1b5836c647ad414c74376f08b098, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 4.5
+    second: {fileID: 2100000, guid: 81b343908ad2060c94779ea9b2bda8ce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 4.6
+    second: {fileID: 2100000, guid: c9bbd26b633cccec99b68f20f7c9676a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 4.7
+    second: {fileID: 2100000, guid: c63e3d308be70fbd144685e60fadd374, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 4.8
+    second: {fileID: 2100000, guid: b177e0c55daa250a494a80cd3d310e9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 4.9
+    second: {fileID: 2100000, guid: d919db2cb9878d705930795d369dc081, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 5.1
+    second: {fileID: 2100000, guid: 9fdd70a541648b2dab0fc3f187f77230, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 5.2
+    second: {fileID: 2100000, guid: 18c35d26834a4b24384cccc5b23cc577, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 5.3
+    second: {fileID: 2100000, guid: 443933895c6c3ab0f4a8f24c1f0f7817, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 5.4
+    second: {fileID: 2100000, guid: 8bd9c26de3423665835f46c5f57ab474, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 5.5
+    second: {fileID: 2100000, guid: 66c7d766666b071ce1bc7b470079ae4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 5.6
+    second: {fileID: 2100000, guid: 1742cd2aa9bb91dee8b1632afd9986f0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 5.7
+    second: {fileID: 2100000, guid: 310b436e293d595ac9adaceb12281473, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 5.8
+    second: {fileID: 2100000, guid: 97634cc841e92a8e1a64406fdb8b9599, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 5.9
+    second: {fileID: 2100000, guid: 59def5617c0201e08dce148c47b8be40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 6.1
+    second: {fileID: 2100000, guid: 694828f805b67a50300713d03933e25e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 6.2
+    second: {fileID: 2100000, guid: 30eb96ef02c288d8420dda6c57fcf773, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 6.3
+    second: {fileID: 2100000, guid: 13b814b3e111ec9bf5ed127ed93eac55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 6.4
+    second: {fileID: 2100000, guid: c1e83ccdb71939ce47a17f327ace8a8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 6.5
+    second: {fileID: 2100000, guid: 5243a655bbe407568e42f24a7cdb6af4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 6.6
+    second: {fileID: 2100000, guid: 95e4bafc1ade3a4c5828680b2a5ddc5d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 6.7
+    second: {fileID: 2100000, guid: 2bdb5102398bed50e209bc006ed5b542, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 6.8
+    second: {fileID: 2100000, guid: cdef9befc8b0d6e01dc6c3cd319a7ae2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 6.9
+    second: {fileID: 2100000, guid: 7494abefc53c545b6ad085b7b98e0774, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 7.1
+    second: {fileID: 2100000, guid: 6a5b0866faa779da9031eaff58b0574f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 7.2
+    second: {fileID: 2100000, guid: ede7c6ef3b9ccb51bd46b3e80e6dbf30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 7.3
+    second: {fileID: 2100000, guid: ec0f3a3808561a9eb1c2540867435722, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 7.4
+    second: {fileID: 2100000, guid: 822b9fe1a2bdb7664f40d4ac72abe350, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 7.5
+    second: {fileID: 2100000, guid: 976ccaf30c1df5f7331dd545da695ac7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 7.6
+    second: {fileID: 2100000, guid: a6d75725631ba3c4e31be2e2fb8e93a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 7.7
+    second: {fileID: 2100000, guid: 9fae1588676f84a2b9490b526c5f8517, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 7.8
+    second: {fileID: 2100000, guid: e3bfa35fa3d552878b05c624dd31f86c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 7.9
+    second: {fileID: 2100000, guid: cb19c4b641b2066f86cd38e6c871e6a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 8.1
+    second: {fileID: 2100000, guid: 21d7a6d882b8a514a597ee5d07c8eaf7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 8.2
+    second: {fileID: 2100000, guid: c3b2f028c9567c1bd6e6d88738384272, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 8.3
+    second: {fileID: 2100000, guid: f1274e8b8b55c4e7d70bb88f7b6ee65f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 8.4
+    second: {fileID: 2100000, guid: 35a4d861eb54d8c14da9aad670b57052, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 8.5
+    second: {fileID: 2100000, guid: 20d5793c4c70a6c7a0823b273bde37f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 8.6
+    second: {fileID: 2100000, guid: dd7f755b7da93e1ad532644b18a057e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 8.7
+    second: {fileID: 2100000, guid: 1ca6474f9c17d3991f8ff5121bb4d041, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 8.8
+    second: {fileID: 2100000, guid: a7a9917d1c40115e6a73ade84bc2487d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 8.9
+    second: {fileID: 2100000, guid: 20859bc1864c635bd07397ebd0b514cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 9.1
+    second: {fileID: 2100000, guid: b00e660a4254b2926e952410e7b9a80c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 9.2
+    second: {fileID: 2100000, guid: e1209bd6214192b581081a30a5ecc3a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 9.3
+    second: {fileID: 2100000, guid: dcad92cd3a4004c946d60e87117f2042, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 9.4
+    second: {fileID: 2100000, guid: cf9fef463ad88ae5464da4381fd67cce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 9.5
+    second: {fileID: 2100000, guid: 050900d245a05dd272519e18c63ff5bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 9.6
+    second: {fileID: 2100000, guid: 13d169f7194e456e2650adecb9b0a5e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 9.7
+    second: {fileID: 2100000, guid: c4d8701e6aaf8ccaddb73852dd397841, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 9.8
+    second: {fileID: 2100000, guid: 5aad92db6b27272d542b51055e7ed4d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glyph 9.9
+    second: {fileID: 2100000, guid: 633e53f7380d99c8f174377591a4517a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Light under the door
+    second: {fileID: 2100000, guid: 207f3ca76b626ebcdf840ff3c1712c26, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Old brass
+    second: {fileID: 2100000, guid: 62d55ec8f48d2eeea0afa78115c5e5fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 1
+    second: {fileID: 2100000, guid: 49beaeb25fd70707f6c5692ca19e8077, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 10
+    second: {fileID: 2100000, guid: ddb6357cb3a9eddb6f7cb238f91dbf1d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 2
+    second: {fileID: 2100000, guid: 4684bd15eb8633aed326374e73c2bc62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 3
+    second: {fileID: 2100000, guid: 35e9d5d0a178a3f6083a1dc6d69e558e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 4
+    second: {fileID: 2100000, guid: 8a34a877c99b436936bbefe9a0e461c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 5
+    second: {fileID: 2100000, guid: 51d57e5fe35e8a415c9222126cc82ada, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 6
+    second: {fileID: 2100000, guid: cb80df5b440b783aa8d5c0f6a2e5cea1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 7
+    second: {fileID: 2100000, guid: c4ffd459a88ee0b38def4168f4482f6a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 8
+    second: {fileID: 2100000, guid: e11104d15281a15aa65f994fec363fad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rune 9
+    second: {fileID: 2100000, guid: a4a90ed56c3a107249de641e2e2e3a5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Standing stone
+    second: {fileID: 2100000, guid: 8813f96cbdb7b95ac7c053da3a58a94e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stone moss
+    second: {fileID: 2100000, guid: 63a529c6e81a72448e67b88fc07ec99a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood
+    second: {fileID: 2100000, guid: c5625dc357b378d11bd31ecf37740700, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 0
+    importVisibility: 0
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 0
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 0
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}

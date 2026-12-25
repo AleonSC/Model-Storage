@@ -10,11 +10,13 @@ namespace ModelCatalog
     /// <summary>
     /// The stored models. Each one is a folder: Assets/Models/Game/Name/ with Name.fbx, Textures/,
     /// Name.asset (its catalog card) and Source~/Name.blend, which Unity ignores because of the "~".
+    /// Textures used by several models of a game can live once in Assets/Models/Game/Shared Textures/.
     /// </summary>
     internal static class ModelLibrary
     {
         const string Root = "Assets/Models";
         const string Staging = "Temp/ModelCatalog";
+        const string SharedTextures = "Shared Textures";
 
         public sealed class Item
         {
@@ -123,6 +125,18 @@ namespace ModelCatalog
                 // Keep import settings that were changed over there.
                 return !file.EndsWith(".meta") || !File.Exists(Path.Combine(to, Path.GetRelativePath(from, path)));
             });
+
+            // Textures it shares with other models are outside its folder.
+            foreach (var path in AssetDatabase.GetDependencies(AssetDatabase.GetAssetPath(entry.model)))
+            {
+                if (!path.StartsWith(Root + "/") || path.StartsWith(from + "/"))
+                    continue;
+                var target = Path.Combine(project, path.Replace('/', Path.DirectorySeparatorChar));
+                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                File.Copy(path, target, true);
+                if (!File.Exists(target + ".meta"))
+                    File.Copy(path + ".meta", target + ".meta");
+            }
         }
 
         static Result Run(List<Job> jobs, string category, string[] tags)
@@ -181,6 +195,8 @@ namespace ModelCatalog
                 var report = Blender.Export(job.source, staging, job.file, job.archive, cancelled);
                 result.warnings.AddRange(report.warnings.Select(w => $"{job.name}: {w}"));
                 textures = report.textures;
+                if (job.source.StartsWith(job.folder + "/")) // Rebuilding: its materials already use the shared textures.
+                    textures = textures.Where(t => !DropShared($"{staging}/Textures/{t.file}", job.folder)).ToList();
             }
             else
             {
@@ -199,6 +215,19 @@ namespace ModelCatalog
 
             job.newTextures = textures.Where(t => !File.Exists($"{job.folder}/Textures/{t.file}")).ToList();
             CatalogFiles.CopyFolder(staging, job.folder);
+        }
+
+        /// <summary>Removes a converted texture if the game's shared textures already have it.</summary>
+        static bool DropShared(string texture, string modelFolder)
+        {
+            var shared = $"{Path.GetDirectoryName(modelFolder)}/{SharedTextures}/{Path.GetFileName(texture)}";
+            if (!File.Exists(shared) || !File.ReadAllBytes(shared).SequenceEqual(File.ReadAllBytes(texture)))
+                return false;
+            File.Delete(texture);
+            var folder = Path.GetDirectoryName(texture);
+            if (!Directory.EnumerateFileSystemEntries(folder).Any())
+                Directory.Delete(folder);
+            return true;
         }
 
         /// <summary>Finishes a model once Unity has imported its files: texture settings and catalog card.</summary>

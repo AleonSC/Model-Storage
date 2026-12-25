@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 837f61ae8f7647f08c5d09a0968c2ae7, type: 3}
+  m_Name: Eye of newt
+  m_EditorClassIdentifier: 
+  displayName: Eye of newt
+  game: Epacenur
+  category: Items
+  tags: []
+  notes: From epacenur/Assets/Scripts/Content (item eye_of_newt)
+  importedOn: 2026-12-25
+  model: {fileID: 919132149155446097, guid: e5e0bc1329342936d7869e2d1c2bb09d, type: 3}
