@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/tools/node_modules/three/build/three.module.js","three/addons/":"/tools/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const gl = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+gl.toneMapping = THREE.NeutralToneMapping;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfe5ea);
+scene.environment = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment()).texture;
+scene.environmentIntensity = 0.55;
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.2); sun.position.set(3, 6, 4); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(24, 1, 0.01, 2000);
+const loader = new GLTFLoader();
+window.sheet = async (list, cell) => {
+  gl.setSize(cell, cell);
+  const cols = Math.min(list.length, Math.floor(1520 / cell)), rows = Math.ceil(list.length / cols), th = 18;
+  const cv = Object.assign(document.createElement('canvas'), { width: cols * cell, height: rows * (cell + th) });
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+  g.font = '12px sans-serif'; g.textAlign = 'center';
+  for (let i = 0; i < list.length; i++) {
+    const { scene: o } = await loader.loadAsync(list[i][1]);
+    scene.add(o);
+    const s = new THREE.Box3().setFromObject(o).getBoundingSphere(new THREE.Sphere());
+    cam.position.copy(s.center).add(new THREE.Vector3(0.62, 0.5, 1).normalize().multiplyScalar(s.radius / Math.sin(Math.PI / 15) * 1.02));
+    cam.near = s.radius / 50; cam.far = s.radius * 20; cam.updateProjectionMatrix(); cam.lookAt(s.center);
+    gl.render(scene, cam); scene.remove(o);
+    const x = (i % cols) * cell, y = Math.floor(i / cols) * (cell + th);
+    g.drawImage(gl.domElement, x, y); g.fillStyle = '#222'; g.fillText(list[i][0], x + cell / 2, y + cell + 13);
+  }
+  return cv.toDataURL('image/jpeg', 0.86);
+};
+window.ready = true;
+</script>
