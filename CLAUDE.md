@@ -28,6 +28,8 @@ A reusable low-poly 3D model library for all kinds of games. Goal: build once, r
 4. `cd tools && npm i` (once), then `node previews.mjs <pack>`, and **look at the sheet**. Fix what looks wrong. `--anim <name>` shows an animation as frames in `previews/_only_anim.jpg`.
 5. Commit sources, `packs/`, `previews/` and `catalog.json` together.
 
+`node previews.mjs --gallery` writes a searchable web page of every model to `export/gallery/` (not committed). After adding models, offer to republish it over the user's existing "Model library" artifact.
+
 Never edit files in `packs/` or `catalog.json` by hand; they are generated.
 
 ```python

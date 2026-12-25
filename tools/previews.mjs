@@ -2,6 +2,7 @@
 //   cd tools && npm install && node previews.mjs [pack ...]
 //   node previews.mjs --only sword_iron,chest   -> previews/_only.jpg (bigger cells)
 //   node previews.mjs --anim hero_knight        -> previews/_only_anim.jpg (8 frames of every clip)
+//   node previews.mjs --gallery                 -> export/gallery/ (searchable web page of every model)
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import http from 'node:http';
@@ -42,6 +43,28 @@ if (args[0] === '--anim') {
   jobs.length = 0;
   const n = args[1], url = await page.evaluate(([u, c]) => window.frames8(u, c), [`/packs/${models[n].pack}/${n}.glb`, 190]);
   fs.writeFileSync(`${root}/previews/_only_anim.jpg`, Buffer.from(url.split(',')[1], 'base64'));
+}
+if (args[0] === '--gallery') {
+  jobs.length = 0;
+  const out = root + '/export/gallery', side = 8, per = side * side, names = Object.keys(models), url = n => `/packs/${models[n].pack}/${n}.glb`;
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out + '/img', { recursive: true });
+  const save = (f, d) => fs.writeFileSync(`${out}/img/${f}.webp`, Buffer.from(d.split(',')[1], 'base64'));
+  const hero = [['ride_ferris_wheel', .94], ['tree_oak_blossom', .62], ['castle_keep', 1], ['hero_knight', .54], ['dragon_red', .73], ['treasure_chest_big', .31], ['robot_retro', .52], ['car_sports', .35], ['pirate_ship_galleon', .88]];
+  save('hero', await page.evaluate(l => window.strip(l, 560), hero.map(([n, k]) => [url(n), k])));
+  let next = 0;
+  await Promise.all([0, 1, 2, 3].map(async () => {
+    const p = await browser.newPage();
+    await p.goto(base + '/tools/sheet.html');
+    await p.waitForFunction('window.ready');
+    for (let i; (i = next++) * per < names.length;)
+      save(i, await p.evaluate(([u, s]) => window.sprite(u, 192, s), [names.slice(i * per, (i + 1) * per).map(url), side]));
+  }));
+  // one record per line: name, pack, size, triangles, animations, moving parts, tags
+  const rows = names.map(n => { const m = models[n]; return JSON.stringify([n, m.pack, m.size, m.tris, m.anims || [], (m.parts || []).length, m.tags]); });
+  fs.writeFileSync(out + '/models.json', `[\n${rows.join(',\n')}\n]\n`);
+  fs.copyFileSync(root + '/tools/gallery.html', out + '/index.html');
+  console.log(names.length, 'models in export/gallery');
 }
 for (const [name, list, cell] of jobs) {
   const url = await page.evaluate(([l, c]) => window.sheet(l, c), [list.map(n => [n, `/packs/${models[n].pack}/${n}.glb`]), cell]);
