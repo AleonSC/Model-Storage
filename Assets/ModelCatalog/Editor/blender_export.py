@@ -158,6 +158,7 @@ def export_fbx(objects, path):
         for obj in objects
         for data in (obj, getattr(obj.data, "shape_keys", None))
     )
+    fix_nested_parts()
     bpy.ops.export_scene.fbx(
         filepath=path,
         check_existing=False,
@@ -174,7 +175,25 @@ def export_fbx(objects, path):
         bake_anim_use_nla_strips=False,
         bake_anim_use_all_actions=rigged,
         path_mode="RELATIVE",
+        colors_type="LINEAR",  # Unity shaders use vertex colours as they are, without converting from sRGB.
     )
+
+
+def fix_nested_parts():
+    """Blender's exporter misplaces parts two or more levels deep when it bakes the axes:
+    asked for a part's local matrix, it returns one already moved into the parent's FBX space."""
+    from io_scene_fbx.fbx_utils import ObjectWrapper
+    original = ObjectWrapper.fbx_object_matrix
+    if original.__name__ == "local_or_original":
+        return
+
+    def local_or_original(self, scene_data, rest=False, local_space=False, global_space=False):
+        if local_space and self.use_bake_space_transform(scene_data):
+            matrix = self.matrix_rest_local if rest else self.matrix_local
+            return matrix @ scene_data.settings.global_matrix_inv
+        return original(self, scene_data, rest=rest, local_space=local_space, global_space=global_space)
+
+    ObjectWrapper.fbx_object_matrix = local_or_original
 
 
 if __name__ == "__main__":

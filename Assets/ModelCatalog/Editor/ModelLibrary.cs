@@ -46,11 +46,18 @@ namespace ModelCatalog
         {
             if (!AssetDatabase.IsValidFolder(Root))
                 return new List<ModelEntry>();
-            return AssetDatabase.FindAssets("t:" + nameof(ModelEntry), new[] { Root })
+            var entries = AssetDatabase.FindAssets("t:" + nameof(ModelEntry), new[] { Root })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<ModelEntry>(AssetDatabase.GUIDToAssetPath(guid)))
                 .Where(entry => entry != null)
                 .OrderBy(entry => entry.displayName, StringComparer.OrdinalIgnoreCase)
                 .ToList();
+            foreach (var entry in entries.Where(e => e.model == null)) // A lost link: the model is still beside its card.
+            {
+                entry.model = AssetDatabase.LoadAssetAtPath<GameObject>($"{FolderOf(entry)}/{FileNameOf(entry)}.fbx");
+                if (entry.model != null)
+                    EditorUtility.SetDirty(entry);
+            }
+            return entries;
         }
 
         public static ModelEntry Find(IEnumerable<ModelEntry> entries, string game, string name) =>

@@ -1,0 +1,552 @@
+fileFormatVersion: 2
+guid: 94a66d13561f87253127d3490e3f2f25
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 2B2E33
+    second: {fileID: 2100000, guid: 401464bd4c5d610336674629af7151d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D
+    second: {fileID: 2100000, guid: 76f6feb13be3a5fea95f49e2732cd698, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D 10
+    second: {fileID: 2100000, guid: ae90ad7e53427528076325be2196c3cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D 2
+    second: {fileID: 2100000, guid: 18bae822f19b2a512d526424e1b2c58a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D 3
+    second: {fileID: 2100000, guid: 66de305ec7e7b27b2d7146a9fdb9af37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D 4
+    second: {fileID: 2100000, guid: e1f74302fb8d2c46047cd1a9d74eaefb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D 5
+    second: {fileID: 2100000, guid: ecf0760a2653bd7a1b7667c64ff083eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D 6
+    second: {fileID: 2100000, guid: 2aa7d7f314e4274143f193a92f08c819, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D 7
+    second: {fileID: 2100000, guid: a89c9237dd428627e5c8dc67b0149eb6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D 8
+    second: {fileID: 2100000, guid: ffdf39324961ca62d76a511a16674ca0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Concrete 50555D 9
+    second: {fileID: 2100000, guid: e19e410654d1c8c6b62a5f984bf51f58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glow FF3B30
+    second: {fileID: 2100000, guid: d716b6308a150dd1704e7e8eeaf8ead7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glow FF3B30 2
+    second: {fileID: 2100000, guid: 15c167cf85b461170c3699e0c0b710b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 2E3236
+    second: {fileID: 2100000, guid: 349a6368341efb22082507e78b49f01a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 2E3236 2
+    second: {fileID: 2100000, guid: 04407ac93c5e3adc9838cab7f5b97997, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights C4D8FF
+    second: {fileID: 2100000, guid: 833b7e3c310166da257b8e41826228c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights C4D8FF 2
+    second: {fileID: 2100000, guid: 2249e3f42f57518283310f534cea35ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights C4D8FF 3
+    second: {fileID: 2100000, guid: be9d1661bb6a5949bfefa5fc1a62ed9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights C4D8FF 4
+    second: {fileID: 2100000, guid: e5e64c995c4b4c17b6368eea453497b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights C4D8FF 5
+    second: {fileID: 2100000, guid: 7f5b393408e79cbcc60115a8dc484e3a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights C4D8FF 6
+    second: {fileID: 2100000, guid: c22f89994c182639dabf0a520f7c4012, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights C4D8FF 7
+    second: {fileID: 2100000, guid: bba0b217cc52bfadb1684642cae4f3e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E
+    second: {fileID: 2100000, guid: ca6b6a05680c5f11ad5fb960a6fcd6fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 10
+    second: {fileID: 2100000, guid: 5e22ed82480de11f980879c96a791812, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 11
+    second: {fileID: 2100000, guid: 921dd44321ce3e17eb01065062f636fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 12
+    second: {fileID: 2100000, guid: aac48d7b8225ebecc64285a670dd070e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 13
+    second: {fileID: 2100000, guid: a0a83429cdfc0c4bb1dfe640d2e50669, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 14
+    second: {fileID: 2100000, guid: 7ca0e8a3567e626d47762bc7a3f37b9a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 15
+    second: {fileID: 2100000, guid: b1c5a0f7d8288841731cdaa281a217d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 16
+    second: {fileID: 2100000, guid: a9169d188bb585590905567da70c524f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 2
+    second: {fileID: 2100000, guid: 40c7299af10f37b5f40c28186c779ccb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 3
+    second: {fileID: 2100000, guid: c5319153891f26eebee93f83ecdbf42b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 4
+    second: {fileID: 2100000, guid: 2dcaff4b49c9a653504f9b897f834daa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 5
+    second: {fileID: 2100000, guid: 0e442ce7d064623cd6ddcca4f939d7bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 6
+    second: {fileID: 2100000, guid: 0a6fd7e03274e23b0a0e6dd955f5ffc9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 7
+    second: {fileID: 2100000, guid: c6398b925844f8fcdcfca7a7aef22c02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 8
+    second: {fileID: 2100000, guid: 8f669adcf3a6a05e95bb33eb9621520b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB45E 9
+    second: {fileID: 2100000, guid: f2508aac4617e20fde7b8c8fa6fd82dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C
+    second: {fileID: 2100000, guid: 68fb5df80afbd93be3434dc3a05df59e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C 10
+    second: {fileID: 2100000, guid: 39e72d53b49a3976a362b6c11771e1ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C 2
+    second: {fileID: 2100000, guid: ad2d0574eb3847fd9f8339d2cb3b3e92, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C 3
+    second: {fileID: 2100000, guid: 776857c08e9875375181c41f4d175e40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C 4
+    second: {fileID: 2100000, guid: 05c68fcf30fed0e035d64c7186fca675, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C 5
+    second: {fileID: 2100000, guid: 7e949f9f7fa876181c62ef5f41669598, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C 6
+    second: {fileID: 2100000, guid: c46831833e57356bc689407e1990ba87, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C 7
+    second: {fileID: 2100000, guid: 5cc9e4a6573e4dc9aaf5b73c13a35613, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C 8
+    second: {fileID: 2100000, guid: a122d2b805b09f3b350e026a6c074fe4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFB65C 9
+    second: {fileID: 2100000, guid: 545538eadaf5dc96609558a22d15ce3a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878
+    second: {fileID: 2100000, guid: f1495a8fb6c963ad321b7ac748a6de76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 10
+    second: {fileID: 2100000, guid: 0a8cf7f8828c39edcfabdfaa99ba51a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 11
+    second: {fileID: 2100000, guid: 2eca5480241c0d9307f8557299aa3f3e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 2
+    second: {fileID: 2100000, guid: be0196ea3fbd748cf18243f9c61bf359, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 3
+    second: {fileID: 2100000, guid: e84fdc531a01f3ec92ac21f815efbdbd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 4
+    second: {fileID: 2100000, guid: 88de417ee33dc1d2b827b34fde8b7871, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 5
+    second: {fileID: 2100000, guid: 98a14393de438710f208c9fa6790c6ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 6
+    second: {fileID: 2100000, guid: 2d3caf41aeee64810371a4ae36f619f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 7
+    second: {fileID: 2100000, guid: 73c7db97a3f9e77c3d235bbd0770f8b2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 8
+    second: {fileID: 2100000, guid: a79878c13fb1173116ff92ce8fc5aecd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFC878 9
+    second: {fileID: 2100000, guid: 3ad71e3e54ba1d7333eaf1eaceab6ad6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0
+    second: {fileID: 2100000, guid: 2dc34ada4440a26cd4d841a73d9a7d7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 10
+    second: {fileID: 2100000, guid: 49e0fe178e05e6fa11ea2f57e31c5650, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 11
+    second: {fileID: 2100000, guid: 860c18a3a2a412364925a8c7a4a21402, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 12
+    second: {fileID: 2100000, guid: 06bec1e179d36e32a6d211ed8beebdc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 13
+    second: {fileID: 2100000, guid: 022f44329301015e32f736f0fe0d3671, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 14
+    second: {fileID: 2100000, guid: f80adc94ecc335baa3c7d77e40653559, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 15
+    second: {fileID: 2100000, guid: f77eaf6d7fcab78278919cca65b284e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 16
+    second: {fileID: 2100000, guid: 60435aa9737692f12b58f815df2b1447, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 17
+    second: {fileID: 2100000, guid: c56b70695bb88020f4ac97ef29be37de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 2
+    second: {fileID: 2100000, guid: d5aa6479d6675d45a51802e3f87d304d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 3
+    second: {fileID: 2100000, guid: 3def725cdf994596d68193897b73b1e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 4
+    second: {fileID: 2100000, guid: 40d52ec070d2c3a7e2ddd5da34eb9d24, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 5
+    second: {fileID: 2100000, guid: d4d44a0de85db766b41d450231acdffa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 6
+    second: {fileID: 2100000, guid: 7dcdcca59ea5e9a1e366bbccf31e3b4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 7
+    second: {fileID: 2100000, guid: 0fdaff27152c56d94c4b5d5344967414, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 8
+    second: {fileID: 2100000, guid: 9714268a3662537e123a343e552c1ded, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFDCA0 9
+    second: {fileID: 2100000, guid: 25a70099ef55d44265a1c1ac34d3214b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4
+    second: {fileID: 2100000, guid: 8c8ca44b7b9099a500dad99c546837c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 10
+    second: {fileID: 2100000, guid: 04d3cb05b95db721fc966dba16e19673, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 11
+    second: {fileID: 2100000, guid: d63eb7bdf57639b5228a0343c884693a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 2
+    second: {fileID: 2100000, guid: 4f7f61565fb1e80347bafcbc63150c44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 3
+    second: {fileID: 2100000, guid: 7137983a0c4aa82a510e9ce3bd89eb5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 4
+    second: {fileID: 2100000, guid: 598495e358617374dfeb01365fd84536, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 5
+    second: {fileID: 2100000, guid: baa6e8b59b9fdfdbf1cff0c0093a4911, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 6
+    second: {fileID: 2100000, guid: 828180d6ddc02baae1108377451b6172, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 7
+    second: {fileID: 2100000, guid: f95c3ece48057c2e03ccf2405196515d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 8
+    second: {fileID: 2100000, guid: 3e072d7524ced71e9cbaa2c0f84caa3f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window lights FFE8C4 9
+    second: {fileID: 2100000, guid: 6fc1e00ee715ddfcbc0cdbe4725c66db, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 0
+    importVisibility: 0
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 0
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 0
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}
