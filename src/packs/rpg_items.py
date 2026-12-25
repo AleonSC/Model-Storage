@@ -38,7 +38,7 @@ def gem(c):
 
 @model("treasure money item", v={k: dict(c=k) for k in ("gold", "silver", "copper")}, pivot="center")
 def coin(c):
-    return cyl(.045, .008, 14, b=.002).rx(90).at(0, 0, -.004).c(c) + pipe(.045, .038, .012, 14).rx(90).at(0, 0, -.006).c(c) + extrude(star(5, .03, .013), .016).c(c)
+    return cyl(.045, .008, 14, b=.002).rx(90).at(0, 0, -.004).c(c) + pipe(.045, .038, .012, 14).rx(90).at(0, 0, -.006).c(c) + extrude(star(5, .034, .015), .022, .006).c(c)
 
 
 @model("treasure money item", v={"few": dict(n=5), "small": dict(n=24), "large": dict(n=90)}, limit=9000)
