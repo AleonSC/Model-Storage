@@ -21,5 +21,6 @@ Then commit and push `Assets/Models` to share them.
 - Base colour and normal textures connect automatically. Other maps (roughness, metallic…) are copied too, but need assigning by hand.
 - Each model is one folder, `Assets/Models/<Game>/<Model>/`: the FBX, `Textures/`, its catalog card (`.asset`), and the original `.blend` with textures packed in, under `Source~/` (hidden from Unity's Project window).
 - The 2,087 models from our earlier games come with materials already set up, in `Materials/`. 190 of them have no `.blend`, because their game only kept the FBX.
+- `General` holds 353 simple low-poly models for any game: sports, board games, toys, platformer parts, instruments, tools, science, animals, sea life, dinosaurs, food, kitchen and farming.
 - Some games keep textures used by several models once, in `Assets/Models/<Game>/Shared Textures/`. Sending a model takes the ones it needs along.
 - Their `.blend` files were saved with Blender 5.3. Use that version or newer to edit or rebuild them.
