@@ -56,6 +56,9 @@ def write(obj, name):
         return len(acc) - 1
 
     def prim(m, nrm, sel, mat):
+        p = np.round(m.v[m.f[sel]], 5)
+        area = np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1)
+        sel = np.nonzero(sel)[0][area > 1e-11]  # zero-area triangles have no normal, some engines reject them
         pos = m.v[m.f[sel]].reshape(-1, 3)
         s = np.repeat(m.col[sel], 3)
         uv = np.stack([(s % COLS + .5) / COLS, (s // COLS + .5) / ROWS], 1)

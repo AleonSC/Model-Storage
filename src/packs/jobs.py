@@ -7,7 +7,7 @@ spin = lambda axis, sec, turns=1: [(i * sec / 4, tuple(90 * i * turns * a for a 
 legs = lambda w, d, h, t=.05: (box(t, h, t).at(w / 2 - t / 2, 0, d / 2 - t / 2)).mx().mz()
 
 
-@model("tool hand craft repair workshop", v={n: dict(k=n) for n in ("claw_hammer", "sledgehammer", "rubber_mallet", "screwdriver_flat", "screwdriver_phillips", "adjustable_wrench", "spanner", "pipe_wrench", "pliers", "wire_cutters", "handsaw", "hacksaw", "chisel", "file", "crowbar", "utility_knife", "paint_roller", "paint_brush", "brick_trowel", "clamp", "hex_key", "plunger", "caulk_gun", "hand_drill", "scraper", "socket_wrench", "hatchet", "soldering_iron", "stud_finder")}, pivot="grip")
+@model("tool hand craft repair workshop", v={n: dict(k=n) for n in ("claw_hammer", "sledgehammer", "rubber_mallet", "screwdriver_flat", "screwdriver_phillips", "adjustable_wrench", "spanner", "pipe_wrench", "pliers", "wire_cutters", "handsaw", "hacksaw", "wood_chisel", "file", "crowbar", "utility_knife", "paint_roller", "paint_brush", "brick_trowel", "clamp", "hex_key", "plunger", "caulk_gun", "hand_drill", "scraper", "socket_wrench", "hatchet", "soldering_iron", "stud_finder")}, pivot="grip")
 def tool(k):
     grip = lambda c, h=.13, r=.017, y=-.06: lathe([(0, y), (r, y), (r * .85, y + h * .5), (r, y + h), (0, y + h)], 8).c(c)
     shaft = lambda c, y0, y1, r=.008: cyl(r, y1 - y0, 6).at(0, y0, 0).c(c)
@@ -39,7 +39,7 @@ def tool(k):
         return (blade + h + (cyl(.006, .026, 8).at(0, -.013, 0).rx(90).at(0, .02, 0) + cyl(.006, .026, 8).at(0, -.013, 0).rx(90).at(0, .1, 0)).c("gold")).rz(90).ry(90).at(0, 0, .055)
     if k == "hacksaw":
         return (tube([(0, 0, 0), (0, .09, 0), (.33, .09, 0), (.33, 0, 0)], .007, 5).c("red") + box(.33, .015, .003).at(.165, -.005, 0).c("silver") + tube([(0, .02, 0), (-.03, .02, 0), (-.035, -.09, 0), (0, -.09, 0), (0, .0, 0)], .013, 6).c("black")).rz(90).ry(90).at(0, .03, .0)
-    if k == "chisel":
+    if k == "wood_chisel":
         return grip("orange", .11) + cyl(.012, .012, 8).at(0, .05, 0).c("gold") + shaft("steel", .06, .1, .008) + extrude([(-.012, .1), (.012, .1), (.013, .2), (-.013, .2)], .005).c("silver")
     if k == "file":
         return grip("wood", .1) + box(.024, .22, .006, .001).at(0, .04, 0).c("gray") + (box(.022, .003, .008).rz(20).rep(12, 0, .016, 0)).at(0, .06, 0).c("gunmetal")

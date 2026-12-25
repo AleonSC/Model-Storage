@@ -7,6 +7,7 @@
 """
 import importlib
 import json
+import multiprocessing
 import pathlib
 import sys
 import time
@@ -52,10 +53,38 @@ def problems(name, o):
     for a, tracks in o.anims.items():
         if set(tracks) - set(names):
             out.append(f"animation {a} uses unknown nodes {set(tracks) - set(names)}")
+        for n, keys in tracks.items():
+            if any(q[0] <= p[0] for p, q in zip(keys, keys[1:])):
+                out.append(f"animation {a}: key times of {n} must increase")
     for label, part in [("body", o.body)] + [(n[0], n[1]) for n in o.nodes]:
         if part and part.volume() < 0:
             out.append(f"{label} is inside out")
     return out
+
+
+def one(job):
+    """Build one model: (name, problems, catalog entry, bytes written)."""
+    name, check = job
+    r = REGISTRY[name]
+    try:
+        o = make(name)
+        bad = [f"{name}: {p}" for p in problems(name, o)]
+        m = o.all()
+        if not m:
+            return name, bad, None, 0
+        data = b"" if check else write(o, name)
+    except Exception as e:  # keep going so one run lists every broken model
+        return name, [f"{name}: {type(e).__name__}: {e}"], None, 0
+    if data:
+        f = ROOT / "packs" / r["pack"] / f"{name}.glb"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(data)
+    e = {"pack": r["pack"], "tags": r["tags"], "size": (m.hi - m.lo).round(2).tolist(), "tris": len(m.f), "pivot": r["pivot"]}
+    if o.nodes:
+        e["parts"] = [n[0] for n in o.nodes]
+    if o.anims:
+        e["anims"] = list(o.anims)
+    return name, bad, e, len(data)
 
 
 def main():
@@ -67,35 +96,19 @@ def main():
     cat_path = ROOT / "catalog.json"
     old = json.loads(cat_path.read_text()) if cat_path.exists() else {"packs": {}, "models": {}}
     models = {k: v for k, v in old["models"].items() if args and v["pack"] not in about}
-    bad, total = [], 0
-    for name, r in REGISTRY.items():
-        try:
-            o = make(name)
-            bad += [f"{name}: {p}" for p in problems(name, o)]
-        except Exception as e:  # keep going so one run lists every broken model
-            bad.append(f"{name}: {type(e).__name__}: {e}")
-            continue
-        m = o.all()
-        if not m:
-            continue
-        if not check:
-            f = ROOT / "packs" / r["pack"] / f"{name}.glb"
-            f.parent.mkdir(parents=True, exist_ok=True)
-            data = write(o, name)
-            total += len(data)
-            f.write_bytes(data)
-        e = {"pack": r["pack"], "tags": r["tags"], "size": (m.hi - m.lo).round(2).tolist(), "tris": len(m.f), "pivot": r["pivot"]}
-        if o.nodes:
-            e["parts"] = [n[0] for n in o.nodes]
-        if o.anims:
-            e["anims"] = list(o.anims)
-        models[name] = e
+    bad = [f"{n}: name already used in pack {models[n]['pack']}" for n in REGISTRY if n in models]
+    total = 0
+    with multiprocessing.Pool() as pool:
+        for name, b, e, size in pool.imap(one, [(n, check) for n in REGISTRY], 16):
+            bad, total = bad + b, total + size
+            if e:
+                models[name] = e
     if bad:
         print("PROBLEMS\n  " + "\n  ".join(bad))
     if not check:
         for p in about:
             for f in (ROOT / "packs" / p).glob("*.glb"):
-                if f.stem not in REGISTRY:
+                if REGISTRY.get(f.stem, {}).get("pack") != p:
                     f.unlink()
         packs = {**{k: v for k, v in old["packs"].items() if args}, **about}
         models = dict(sorted(models.items(), key=lambda kv: (kv[1]["pack"], kv[0])))

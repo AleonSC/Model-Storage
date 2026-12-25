@@ -6,7 +6,7 @@ Only append new colours at the end: a colour's slot number is baked into model U
 import struct
 import zlib
 
-COLS, ROWS, CELL = 16, 10, 8  # 160 slots, 128x80 px
+COLS, ROWS, CELL = 16, 16, 8  # 256 slots, 128x128 px
 
 _M = dict(m=0.55, r=0.38)  # default metal look
 
