@@ -1,0 +1,292 @@
+fileFormatVersion: 2
+guid: 70f6fb9602e64633aaa5a98fc28e060e
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glow 5FD7F0
+    second: {fileID: 2100000, guid: c31193e796568066b6c3a9a6f3ee673e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glow E8463A
+    second: {fileID: 2100000, guid: b06d99c9174762ac37226021e46e1075, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 0C0B0E
+    second: {fileID: 2100000, guid: a38273d64705773719152b6a4b5b1a34, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 0C0B0E 2
+    second: {fileID: 2100000, guid: 331307b622d0612247bd823c861ba78b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 17110F
+    second: {fileID: 2100000, guid: f07cf5e855fa10f36aed2e1af9374cee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 17110F 2
+    second: {fileID: 2100000, guid: 2e594a0d6414344ad658d8a18a6b0b06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 2F1D12
+    second: {fileID: 2100000, guid: 7a254b4565561bfecb30abcc0c45a401, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 2F1D12 2
+    second: {fileID: 2100000, guid: d291ee99e02f2fbdb6f60ee38ef9e4db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 3A1214
+    second: {fileID: 2100000, guid: c5755762ad46ba901f79a38188d321be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 3B2417
+    second: {fileID: 2100000, guid: 524f2a04031736b1458f5093ec0e58a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 5A7FA8
+    second: {fileID: 2100000, guid: d114e1663ea99faf90e4b1ccf00d1fc5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 5A7FA8 2
+    second: {fileID: 2100000, guid: 25cac4ee10f81c70e45be11af4e421cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 6F777F
+    second: {fileID: 2100000, guid: 3509d0539a3804e01fb84591cf8e94b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 6F777F 2
+    second: {fileID: 2100000, guid: 5f179084016c27308321bf9b889f618b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 6F777F 3
+    second: {fileID: 2100000, guid: d0dcd9dac67462c0e6a088f0cf8ae328, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint 8A939C
+    second: {fileID: 2100000, guid: c48da8b86cc31972c657fddb701df5e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint C4806F
+    second: {fileID: 2100000, guid: 3a2f89596aabc55ccbc9d4bec6a06f59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint D5DADF
+    second: {fileID: 2100000, guid: c18b7e32f95523427c2f6e9ce80a3126, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8803A
+    second: {fileID: 2100000, guid: 267a93888f2463cc0d99860ba9258272, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8803A 2
+    second: {fileID: 2100000, guid: f9507edfc06fab4c71faebdd20e34dcb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8803A 3
+    second: {fileID: 2100000, guid: dd8c279daaff485cc9727a43a09da3f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8B894
+    second: {fileID: 2100000, guid: adca2afe4172a31c85ceb3ecb5d1b127, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8B894 2
+    second: {fileID: 2100000, guid: 298ba81a5e5bd27232a919004aabbc88, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8B894 3
+    second: {fileID: 2100000, guid: f60fc332eabd7c70555d03c10cb0ffb4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8B894 4
+    second: {fileID: 2100000, guid: 0af4ab344ff47e20472d77b8be2ddc6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8B894 5
+    second: {fileID: 2100000, guid: 772895e120dc4fc6f7665b0e84057a82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8B894 6
+    second: {fileID: 2100000, guid: 189a0a6f1afd54f761d8806453a49e9a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8B894 7
+    second: {fileID: 2100000, guid: 026922584831fdf0a9bf0bb7bf176691, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8EAEC
+    second: {fileID: 2100000, guid: 909b688eea98eee45078cc7f07cfe95b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint E8EAEC 2
+    second: {fileID: 2100000, guid: c43b60484775bc378c8f096e5fe685e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint F2F4F6
+    second: {fileID: 2100000, guid: e04d841cbcae0a6476f67ddf62cdafe4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint F6F3EE
+    second: {fileID: 2100000, guid: 92424a8cf98a7d802539ab4ede83ccdf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint F6F3EE 2
+    second: {fileID: 2100000, guid: e13056c1a7c1d527274464c19cc7edf1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint FFFFFF
+    second: {fileID: 2100000, guid: 3c98c44eb68ad5043a601d16c3069d25, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paint FFFFFF 2
+    second: {fileID: 2100000, guid: cb2f2946b47d6a41bad5a355b85e18ee, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 0
+    importVisibility: 0
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 0
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 0
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}

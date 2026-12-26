@@ -1,0 +1,327 @@
+fileFormatVersion: 2
+guid: 9264b534e767429819c2f1e6dc6a180f
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Checker 7FA6E8
+    second: {fileID: 2100000, guid: bf27ce15c2de8f9c4ac0000f05ec42b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Marble E4DFD3
+    second: {fileID: 2100000, guid: 2dbf863c31faae56db8e5d82db2ac964, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Metal D8B04A
+    second: {fileID: 2100000, guid: 303a3c93fdf46e7f9cd9eb5bf993a64e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Metallic D8B04A
+    second: {fileID: 2100000, guid: 8ff5237fa922f804a87e3dae584ae567, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Metallic D8B04A 2
+    second: {fileID: 2100000, guid: fec4fe6b301e7f2fc99741ecf8203805, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1
+    second: {fileID: 2100000, guid: d7bf602862735574c4cf8765e4fbc762, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 10
+    second: {fileID: 2100000, guid: 65d9e99aefd32a4344e60abb3429fd34, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 11
+    second: {fileID: 2100000, guid: cbc12e790d592cdc38733938a821706d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 12
+    second: {fileID: 2100000, guid: 6fc39ec8780b87c2d3566e0364c6f9fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 13
+    second: {fileID: 2100000, guid: 43b96aff50d93cb58aebb44884dcd686, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 14
+    second: {fileID: 2100000, guid: d727da3f80c656a7e8e78190a0b7782f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 2
+    second: {fileID: 2100000, guid: eac1cd39e7e890d16f421eaf5c72683f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 3
+    second: {fileID: 2100000, guid: cf627129c77ca831202f1a0c92b9ebe3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 4
+    second: {fileID: 2100000, guid: d11ff6dad4193c67635c0f5738670a49, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 5
+    second: {fileID: 2100000, guid: 884a93f7671392eeedc694b1037193b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 6
+    second: {fileID: 2100000, guid: 0bd0b264b54c8450f2cb4116493dbf96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 7
+    second: {fileID: 2100000, guid: e10087ad0ea10d919bda75f40b11e53f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 8
+    second: {fileID: 2100000, guid: 37d2dd42e37e404c8e1e5a29df4f58e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaster EFEBE1 9
+    second: {fileID: 2100000, guid: 60bc6a4be62791642339d9f6a26b4bc8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Shingles 4B5563
+    second: {fileID: 2100000, guid: f76508295b414b1955233227e4837a38, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Shingles 4B5563 2
+    second: {fileID: 2100000, guid: b9e05edc7337ef305ef4063fb2e736f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Shingles 4B5563 3
+    second: {fileID: 2100000, guid: c227d4877ae46fb4a46937b4bd0be550, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stone 8E8A84
+    second: {fileID: 2100000, guid: 5f5276695d76b6de669d8cb1eb6a7de5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stone 8E8A84 2
+    second: {fileID: 2100000, guid: 841addf60911257cae9dcfca1897d63e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stone 8E8A84 3
+    second: {fileID: 2100000, guid: 5cca31595554ddb9f52e87bd5920c4a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stone 8E8A84 4
+    second: {fileID: 2100000, guid: 2a532b85d4a80446830d32d61af3bd55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stone 8E8A84 5
+    second: {fileID: 2100000, guid: ef0af89b3a71ae13b9c8d71d5991b7a4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stone 8E8A84 6
+    second: {fileID: 2100000, guid: ec99ecb754e03d13c0eb3951d4e3b1fd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stone 8E8A84 7
+    second: {fileID: 2100000, guid: b3fdbd564d562584691e1682e403abc7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Tiles 8E8A84
+    second: {fileID: 2100000, guid: b596f5e5a8d16633b8676c59f56308ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42
+    second: {fileID: 2100000, guid: 8c6e5dcf7b38442b5239ba7f61d515ce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 10
+    second: {fileID: 2100000, guid: 368c13b70c7986cb988ace326bf96a88, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 11
+    second: {fileID: 2100000, guid: 94a823a275afe29717b10cb743d1d6e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 12
+    second: {fileID: 2100000, guid: 49c256758d78bff38f017170dee2bc02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 2
+    second: {fileID: 2100000, guid: cba6347d5b222b5c54dd33644e39c56d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 3
+    second: {fileID: 2100000, guid: 31a1744f050da2f029416875d262815d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 4
+    second: {fileID: 2100000, guid: 90c9c1514cfc2167f43b4ea803978bce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 5
+    second: {fileID: 2100000, guid: 75d0fb19586cacb0566f9ed9a5124f59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 6
+    second: {fileID: 2100000, guid: 9ec4695e27673fdab6d25fd60476e144, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 7
+    second: {fileID: 2100000, guid: be979c8f0069f19170770369016ea6f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 8
+    second: {fileID: 2100000, guid: 0291934262c9f446a1d06f92a2b79d5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood 9A6B42 9
+    second: {fileID: 2100000, guid: 97154e6a0607fffb0b8066a9493fe681, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 0
+    importVisibility: 0
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 0
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 0
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 1
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 0
+  importBlendShapeDeformPercent: 0
+  remapMaterialsIfMaterialImportModeIsNone: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}

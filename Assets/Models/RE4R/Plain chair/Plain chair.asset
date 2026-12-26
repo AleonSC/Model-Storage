@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 837f61ae8f7647f08c5d09a0968c2ae7, type: 3}
+  m_Name: Plain chair
+  m_EditorClassIdentifier: 
+  displayName: Plain chair
+  game: RE4R
+  category: Furniture
+  tags:
+  - furniture
+  notes: From re4r/Assets/Scripts/RE4Interiors.cs
+  importedOn: 2026-12-25
+  model: {fileID: 919132149155446097, guid: e7f8bb7dc3fc8cc6777a8204e8fa689b, type: 3}
