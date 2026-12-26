@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Model library</title>
+<meta name="claude:search" content="A searchable picture gallery of thousands of low-poly 3D game models in themed packs. Search by word, filter by pack or animated, tap a model for its size, triangles and animations, and collect a list to copy into a game project. Bright sky-blue toy-catalogue look. Also known as an asset browser or 3D asset library.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f2233);--ink:light-dark(#10273a,#eaf6ff);--soft:light-dark(#4a6377,#a9c4d8);--sky:light-dark(#45bdf7,#123a63);--grass:light-dark(#57b846,#24592f);--tile:light-dark(#c4e9fb,#2c4f6d);--pop:#e8391f;--line:light-dark(#d5e4ee,#2a455b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+header{background:linear-gradient(var(--sky) 0 82%,var(--grass) 82%);overflow:hidden;padding-top:26px;text-align:center}
+h1{font:400 clamp(40px,8vw,64px)/1 "Lilita One",Nunito,sans-serif;margin:0;color:light-dark(#08263c,#fff)}
+header p{margin:8px 16px 0;font-weight:800;color:light-dark(#08263c,#dff2ff)}
+#hero{display:flex;justify-content:center;align-items:flex-end;height:clamp(170px,30vw,300px);margin-top:12px;padding-bottom:clamp(8px,1.4vw,16px)}
+#hero img{flex:none;display:block;height:100%}
+#bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line);padding:12px max(16px,calc(50vw - 604px)) 0}
+#top{display:flex;gap:10px}
+#q{flex:1;height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:inherit;font:700 17px Nunito,sans-serif;padding:0 14px}
+button{font:800 15px Nunito,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.chip{flex:none;height:44px;padding:0 14px;border-radius:12px;background:var(--tile)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#packs{display:flex;gap:8px;overflow-x:auto;padding:10px 3px 12px;scrollbar-width:thin}
+main{max-width:1240px;margin:auto;padding:0 16px}
+#say{margin:14px 0 12px;color:var(--soft)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(148px,29vw),1fr));gap:12px}
+.card{position:relative;padding:0;text-align:left;display:block;width:100%}
+.pic{display:block;aspect-ratio:1;border-radius:14px;background:var(--tile) no-repeat;background-size:800% 800%}
+.card span:last-child{display:block;padding:5px 2px 0;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.card.on .pic{box-shadow:0 0 0 4px var(--pop)}
+#more{display:block;height:48px;margin:22px auto}#more[hidden]{display:none}#df{font-size:14px;color:var(--soft)}
+dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100vw - 24px));max-height:92dvh;overflow:auto;background:var(--bg);color:inherit}
+dialog::backdrop{background:#04121ecc}
+dialog .pic{border-radius:0}
+#info{padding:16px 18px 18px}
+h2{font:400 25px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
+#info p{margin:4px 0;overflow-wrap:anywhere}
+.go{height:48px;padding:0 18px;border-radius:12px;background:var(--pop);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.row .chip{height:48px}
+#picked{position:fixed;inset:auto 0 0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:12px max(16px,calc(50vw - 604px))}
+#picked[hidden]{display:none}
+#picked b{flex:1}
+#picked .plain{height:48px;padding:0 8px}
+textarea{width:100%;height:120px;font:14px/1.4 ui-monospace,monospace;margin-top:12px}
+@media(max-width:600px){#grid{gap:10px}#packs{padding-bottom:10px}}
+</style></head><body>
+<header>
+<h1>Model library</h1>
+<p id="sum">Low-poly 3D models for every kind of game</p>
+<div id="hero"><img src="img/hero.webp" alt=""></div>
+</header>
+<div id="bar">
+<div id="top"><input id="q" type="search" placeholder="Search: sword gold, pizza, car" aria-label="Search models" autocomplete="off"><button id="anim" class="chip" aria-pressed="false">Animated</button></div>
+<div id="packs" role="group" aria-label="Packs"></div>
+</div>
+<main>
+<p id="say" role="status">Loading the model list…</p>
+<div id="grid"></div>
+<button id="more" class="chip" hidden>Show more</button>
+</main>
+<dialog id="d" aria-labelledby="dn"><div class="pic" id="dp"></div><div id="info"><h2 id="dn"></h2><p id="dt"></p><p id="da"></p><p id="df"></p><div class="row"><button class="go" id="pick"></button><button class="chip" id="copy1">Copy name</button><button class="chip" id="close">Close</button></div></div></dialog>
+<dialog id="fb" aria-label="Copy this text"><div id="info2" style="padding:18px"><b>Copy this text</b><textarea id="ft" readonly></textarea><div class="row"><button class="go" id="fc">Done</button></div></div></dialog>
+<div id="picked" hidden><b id="pn"></b><button class="plain" id="clear">Clear</button><button class="go" id="copy">Copy list</button></div>
+<script>
+{
+const $ = i => document.getElementById(i), STEP = 48, SIDE = 8, PER = SIDE * SIDE;
+const nice = s => (s = s.replace(/_/g, ' '), s[0].toUpperCase() + s.slice(1));
+const names = { ui: 'UI', rpg_items: 'RPG items', scifi: 'Sci-fi' }, label = p => names[p] || nice(p);
+let all = [], found = [], n = STEP, open = null;
+const st = { q: '', pack: '', anim: false };
+const picks = new Set();
+try { JSON.parse(localStorage.picks || '[]').forEach(x => picks.add(x)); } catch {}
+
+const put = (el, i) => {
+  const k = i % PER;
+  el.style.backgroundImage = `url(img/${Math.floor(i / PER)}.webp)`;
+  el.style.backgroundPosition = `${k % SIDE * 100 / (SIDE - 1)}% ${Math.floor(k / SIDE) * 100 / (SIDE - 1)}%`;
+};
+const card = i => {
+  const b = document.createElement('button'), p = document.createElement('span'), t = document.createElement('span');
+  b.className = 'card' + (picks.has(all[i][0]) ? ' on' : ''); b.dataset.i = i;
+  p.className = 'pic'; put(p, i);
+  t.textContent = all[i][0].replace(/_/g, ' ');
+  b.append(p, t);
+  return b;
+};
+const fill = () => {
+  const g = $('grid');
+  g.append(...found.slice(g.childElementCount, n).map(card));
+  $('more').hidden = n >= found.length;
+};
+const run = () => {
+  const w = st.q.toLowerCase().split(/[\s_]+/).filter(Boolean);
+  const hit = m => {
+    const s = `${m[0]} ${m[1]} ${m[6].join(' ')}`.replace(/_/g, ' ');
+    return w.every(x => s.includes(x) || (x.length > 3 && x.endsWith('s') && s.includes(x.slice(0, -1))));
+  };
+  found = [];
+  all.forEach((m, i) => { if ((!st.pack || m[1] === st.pack) && (!st.anim || m[4].length) && hit(m)) found.push(i); });
+  if (w.length) {                       // names that match come before models that only match by tag
+    const own = i => w.every(x => all[i][0].includes(x)) ? 0 : 1;
+    found.sort((a, b) => own(a) - own(b) || a - b);
+  }
+  $('grid').textContent = '';
+  $('say').textContent = found.length ? `${found.length.toLocaleString()} model${found.length === 1 ? '' : 's'}${st.pack ? ' in ' + label(st.pack) : ''}` : 'Nothing matches. Try one shorter word, or pick All packs.';
+  document.querySelectorAll('#packs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === st.pack));
+  $('anim').setAttribute('aria-pressed', st.anim);
+  fill();
+};
+const change = () => { n = STEP; run(); if (scrollY > $('bar').offsetTop) scrollTo(0, $('bar').offsetTop); };
+const bar = () => {
+  $('picked').hidden = !picks.size;
+  $('pn').textContent = `${picks.size} picked`;
+  try { localStorage.picks = JSON.stringify([...picks]); } catch {}
+};
+const show = i => {
+  open = i;
+  const [name, pack, size, tris, anims] = all[i], u = v => v < 1 ? `${+(v * 100).toFixed(0)} cm` : `${+v.toFixed(1)} m`;
+  put($('dp'), i);
+  $('dn').textContent = nice(name);
+  $('dt').textContent = `${label(pack)} pack. ${u(size[1])} tall, ${u(size[0])} wide, ${u(size[2])} deep. ${tris.toLocaleString()} triangles.`;
+  $('da').textContent = anims.length ? `Animations: ${anims.join(', ')}` : '';
+  $('df').textContent = `packs/${pack}/${name}.glb`;
+  $('pick').textContent = picks.has(name) ? 'Remove from list' : 'Add to list';
+  if (!$('d').open) $('d').showModal();
+};
+const copy = async (text, b) => {
+  const was = b.textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; setTimeout(() => b.textContent = was, 1500); }
+  catch { $('ft').value = text; $('fb').showModal(); $('ft').select(); }
+};
+const go = p => { const h = p.replace(/_/g, '-'); if (location.hash.slice(1) !== h) location.hash = h; };
+
+$('q').oninput = e => { st.q = e.target.value; change(); };
+$('anim').onclick = () => { st.anim = !st.anim; change(); };
+$('packs').onclick = e => { const b = e.target.closest('button'); if (b) { st.pack = b.dataset.p; go(st.pack || 'all'); change(); } };
+$('grid').onclick = e => { const b = e.target.closest('.card'); if (b) show(+b.dataset.i); };
+$('more').onclick = () => { n += STEP; fill(); };
+$('close').onclick = () => $('d').close();
+$('fc').onclick = () => $('fb').close();
+$('d').onclick = e => { if (e.target === $('d')) $('d').close(); };
+$('pick').onclick = () => {
+  const m = all[open][0];
+  picks.has(m) ? picks.delete(m) : picks.add(m);
+  document.querySelector(`.card[data-i="${open}"]`)?.classList.toggle('on', picks.has(m));
+  bar(); $('d').close();
+};
+$('copy1').onclick = e => copy(all[open][0], e.target);
+$('clear').onclick = () => { picks.clear(); bar(); document.querySelectorAll('.card.on').forEach(c => c.classList.remove('on')); };
+$('copy').onclick = e => copy('Use these models from my Model-Storage repo:\n' + all.filter(m => picks.has(m[0])).map(m => `packs/${m[1]}/${m[0]}.glb`).join('\n'), e.target);
+const fromHash = () => { const p = location.hash.slice(1).replace(/-/g, '_'); return all.some(m => m[1] === p) ? p : ''; };
+addEventListener('hashchange', () => { const p = fromHash(); if (p !== st.pack) { st.pack = p; change(); } });
+const grow = new IntersectionObserver(e => { if (e[0].isIntersecting && !$('more').hidden) { n += STEP; fill(); } }, { rootMargin: '600px' });
+grow.observe($('more'));
+
+window.claude?.hot?.snapshot(() => ({ ...st, n }));
+const start = async old => {
+  try { all = await (await fetch('models.json')).json(); }
+  catch { $('say').textContent = 'The model list did not load. Reload the page to try again.'; return; }
+  const count = {};
+  all.forEach(m => count[m[1]] = (count[m[1]] || 0) + 1);
+  $('sum').textContent = `${all.length.toLocaleString()} low-poly 3D models in ${Object.keys(count).length} packs`;
+  $('packs').append(...['', ...Object.keys(count).sort()].map(p => { const b = document.createElement('button'); b.className = 'chip'; b.dataset.p = p; b.textContent = p ? `${label(p)} ${count[p]}` : 'All packs'; return b; }));
+  st.pack = fromHash();
+  if (old && 'q' in old) { n = old.n || STEP; Object.assign(st, { q: old.q, pack: old.pack, anim: old.anim }); $('q').value = st.q; }
+  for (const x of [...picks]) if (!all.some(m => m[0] === x)) picks.delete(x);
+  run(); bar();
+};
+const hot = window.claude?.hot;
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script></body></html>

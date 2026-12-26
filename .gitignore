@@ -20,3 +20,9 @@
 
 # Stored .blend files live in Source~ folders; some global ignore lists skip names ending in "~".
 !Source~/
+
+# GLB library: tools and generated output
+node_modules/
+__pycache__/
+/export/
+/previews/_only*.jpg

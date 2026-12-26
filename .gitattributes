@@ -15,3 +15,8 @@
 *.exr filter=lfs diff=lfs merge=lfs -text
 *.hdr filter=lfs diff=lfs merge=lfs -text
 *.dds filter=lfs diff=lfs merge=lfs -text
+
+# The GLB library is small files, kept in plain Git so they work without LFS
+*.glb binary
+/previews/** -filter -diff -merge -text
+/packs/** -filter -diff -merge -text
