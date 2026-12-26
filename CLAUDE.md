@@ -2,7 +2,7 @@
 
 A reusable low-poly 3D model library for all kinds of games. Goal: build once, reuse in every later game, so search here before modelling anything.
 
-There are two libraries. This file covers the GLB one (`packs/`), and `find.py` searches only that. The Unity one is 2,879 FBX models in `Assets/Models/<Game>/<Model>/`: search it with `ls -d Assets/Models/*/*/ | grep -i sword`, and see `README.md` for how it works.
+There are two libraries. This file covers the GLB one (`packs/`), and `find.py` searches only that. The Unity one is 2,887 FBX models in `Assets/Models/<Game>/<Model>/`: search it with `ls -d Assets/Models/*/*/ | grep -i sword`, and see `README.md` for how it works.
 
 ## Find and use a model (cheap: never read `catalog.json` whole)
 
