@@ -190,7 +190,7 @@ def main():
         rows.append([x['n'], x['c'], x['k'], x['g'], x['p'], x['t'], [short(v) for v in size], tris, anims, int(x.get('b', 0))])
     with open(OUT + '/models.json', 'w', encoding='utf-8') as f:
         f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in rows) + '\n]\n')
-    day = datetime.date.fromisoformat(git('log', '-1', '--format=%cs', '--', 'Assets/Models', 'packs').strip())
+    day = datetime.date.fromisoformat(git('log', '-1', '--format=%cs').strip())
     with open(OUT + '/index.html', 'w', encoding='utf-8') as f:
         f.write(text(HERE + '/index.html').replace('{{DATE}}', f'{day.day} {day:%B %Y}'))
     for p, why in bad[:30]: print('PROBLEM', p, why)
