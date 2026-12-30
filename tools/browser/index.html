@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Model Storage browser</title>
+<meta name="claude:search" content="A picture browser of every 3D model in the Model Storage repo: thousands of Unity FBX models from past games plus a library of GLB packs. Search by word, filter by category, game or pack, file format, triangle count or animation, open a model for its size, tags and file path, and collect a list to copy. Coral header with a line-up of models and coloured tiles. Also known as an asset browser, model catalogue or 3D asset library.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1614);--ink:light-dark(#1f1512,#f8eeea);--soft:light-dark(#6d5a53,#bfaaa2);--line:light-dark(#e9dcd6,#40332e);--field:light-dark(#f8efeb,#2c2320);--coral:light-dark(#ff6b4a,#c2432a);--on:light-dark(#1f1512,#fff);--link:light-dark(#b5351a,#ff9d84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+body.has{padding-bottom:84px}
+.w{padding-inline:max(16px,calc((100vw - 1320px)/2))}
+header{background:var(--coral);color:var(--on);overflow:hidden;display:flex;align-items:flex-end;gap:12px 40px;flex-wrap:wrap;padding-top:24px}
+header div{flex:1 1 300px;padding-bottom:20px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+header p{margin:0}
+header img{flex:1 1 440px;max-width:760px;width:100%;height:auto;display:block}
+#bar{display:contents}
+#filt{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:4px}
+input,select,button{font:inherit;color:inherit;height:44px;border-radius:10px;border:0;background:var(--field);padding:0 12px}
+input{position:sticky;top:10px;z-index:3;display:block;width:calc(100% - 32px);margin:12px 16px;height:50px;border:2px solid var(--ink);background:var(--bg);font-size:17px;box-shadow:0 0 0 10px var(--bg)}
+select{flex:1 1 140px;text-overflow:ellipsis}
+button{cursor:pointer;font-weight:500;flex:none}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.go{background:var(--coral);color:var(--on)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+#body{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px}
+#cats{display:flex;gap:6px;overflow-x:auto;padding:12px 3px;scrollbar-width:thin}
+#cats button{display:flex;gap:8px;align-items:center;white-space:nowrap;font-size:15px}
+#cats span{opacity:.65;font-size:13px;font-variant-numeric:tabular-nums;font-weight:400}
+#cats .none{opacity:.4}
+#say{margin:2px 0 12px;color:var(--soft)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,29vw),1fr));gap:14px 12px}
+.card{align-self:start;height:auto;padding:0;background:none;text-align:left;font-weight:400;display:block;border-radius:14px}
+.pic{display:block;aspect-ratio:1;border-radius:14px;background:light-dark(hsl(var(--h) 62% 86%),hsl(var(--h) 20% 42%));overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+.card b{display:block;font-weight:500;font-size:14px;line-height:1.25;padding:6px 2px 0;overflow-wrap:anywhere}
+.card small{display:block;font-size:13px;color:var(--soft);padding:0 2px}
+.card.on .pic{box-shadow:0 0 0 4px var(--ink)}
+.card:hover .pic{filter:brightness(1.05)}
+#end{height:1px;margin-bottom:60px}
+dialog{border:0;border-radius:20px;padding:0;width:min(760px,calc(100vw - 24px));max-height:94dvh;overflow:auto;background:var(--bg);color:inherit}
+dialog::backdrop{background:#0009}
+#d[open]{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+#dp{border-radius:0;aspect-ratio:auto;min-height:320px;display:grid;place-items:center}
+#dp canvas{width:min(300px,100%);height:auto;aspect-ratio:1}
+#info{padding:20px}
+h2{font-size:25px;line-height:1.1;margin:0 0 4px;overflow-wrap:anywhere}
+#info p{margin:0 0 12px;color:var(--soft)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:0 0 16px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row a{display:grid;place-items:center;height:44px;color:var(--link);padding:0 6px}
+#pick{position:fixed;inset:auto 0 0;z-index:4;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:8px;padding-block:14px}
+#pick b{flex:1}#pick .plain{background:none}
+#t{padding:20px}textarea{width:100%;height:160px;font:14px/1.4 ui-monospace,monospace;margin:10px 0}
+@media(min-width:1000px){
+ #bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;display:flex;gap:8px}
+ input{position:static;flex:2 1 220px;height:44px;margin:0;box-shadow:none}#filt{flex:5 1 0;flex-wrap:nowrap;padding:0}select{flex:1 1 100px}
+ #body{grid-template-columns:230px minmax(0,1fr)}
+ #cats{position:sticky;top:69px;align-self:start;height:calc(100vh - 69px);flex-direction:column;gap:1px;overflow:auto;padding:14px 6px 24px 3px}
+ #cats button{height:34px;flex:none;background:none;justify-content:space-between}
+ #cats button:hover{background:var(--field)}#cats button[aria-pressed=true]{background:var(--ink)}
+ #say{margin-top:18px}}
+@media(min-width:1000px){#filt{padding-inline:0}}
+@media(max-width:640px){#d[open]{grid-template-columns:minmax(0,1fr)}#dp{min-height:0}#dp canvas{width:240px}select{flex-basis:40%}header{padding-top:18px}header div{padding-bottom:4px}}
+</style></head><body>
+<header class="w"><div><h1>Model Storage browser</h1><p id="sum">Every 3D model in the repo</p></div><img src="img/hero.webp" width="1520" height="300" alt=""></header>
+<div id="bar" class="w">
+<input id="q" type="search" placeholder="Search: sword, pizza, red car" aria-label="Search models" autocomplete="off">
+<div id="filt" class="w">
+<select id="src" aria-label="Game or pack"><option value="">All sources</option></select>
+<select id="fmt" aria-label="File format"><option value="">Any format</option><option value="u">FBX (Unity)</option><option value="b">FBX with Blender file</option><option value="g">GLB</option></select>
+<select id="tri" aria-label="Triangles"><option value="">Any triangles</option><option value="0-500">Under 500 triangles</option><option value="500-2000">500 to 2,000</option><option value="2000-10000">2,000 to 10,000</option><option value="10000-1e12">10,000 and over</option></select>
+<select id="sort" aria-label="Sort"><option value="">Sort: best</option><option value="az">Sort: name</option><option value="lo">Sort: fewest triangles</option><option value="hi">Sort: most triangles</option></select>
+<button id="anim" type="button" aria-pressed="false">Animated</button>
+<button id="reset" type="button" hidden>Clear</button>
+</div>
+</div>
+<div id="body" class="w">
+<div id="cats" role="group" aria-label="Categories"></div>
+<main><p id="say" role="status">Loading the models…</p><div id="grid"></div><div id="end"></div></main>
+</div>
+<dialog id="d" aria-labelledby="dn"><div class="pic" id="dp"><canvas width="256" height="256"></canvas></div><div id="info"><h2 id="dn"></h2><p id="dg"></p><dl id="dl"></dl><div class="row"><button class="go" id="add" type="button"></button><button id="path" type="button">Copy path</button><a id="hub">GitHub</a></div><div class="row" style="margin-top:8px"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="x" type="button">Close</button></div></div></dialog>
+<dialog id="f" aria-label="Copy this text"><div id="t"><b>Copy this text</b><textarea id="ft" readonly></textarea><button class="go" id="fx" type="button">Done</button></div></dialog>
+<div id="pick" class="w" hidden><b id="pn"></b><button class="plain" id="clear" type="button">Clear</button><button class="go" id="copy" type="button">Copy list</button></div>
+<script>
+{
+// models.json, one per line, in picture order: name, category, "u" Unity or "g" GLB, game or pack, path, tags, size in metres, triangles, animations, has a .blend
+const [N,C,K,G,P,T,Z,R,A,B]=[0,1,2,3,4,5,6,7,8,9],SIDE=6,PER=36,PX=256,STEP=60;
+const $=i=>document.getElementById(i),num=n=>n.toLocaleString('en-US'),slug=c=>c.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const cap=s=>s==='ui'?'UI':s==='rpg_items'?'RPG items':s==='scifi'?'Sci-fi':(s=s.replace(/_/g,' '),s[0].toUpperCase()+s.slice(1));
+const from=m=>m[K]==='u'?m[G]:cap(m[G])+' pack',file=m=>m[K]==='u'?'Assets/Models/'+m[P]:'packs/'+m[P]+'.glb';
+const norm=s=>s.toLowerCase().replace(/armour/g,'armor').replace(/grey/g,'gray').replace(/colour/g,'color').replace(/tyre/g,'tire').replace(/[_\-(),]+/g,' ');
+let all=[],text=[],names=[],cats=[],found=[],n=0,want=STEP,open=0;
+const st={q:'',cat:'',src:'',fmt:'',tri:'',sort:'',anim:false},picks=new Set();
+try{JSON.parse(localStorage.modelPicks||'[]').forEach(p=>picks.add(p))}catch{}
+
+// pictures: sheets of 36, cut into one small canvas per visible card
+const blobs=new Map(),todo=new Map();let busy=0;
+const sheet=s=>{if(!blobs.has(s))blobs.set(s,fetch(`img/${s}.webp`).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{blobs.delete(s);throw e}));return blobs.get(s)};
+const paint=(cv,i)=>{const s=Math.floor(i/PER);if(!todo.has(s))todo.set(s,new Map());todo.get(s).set(cv,i);queueMicrotask(pump)};
+const pump=()=>{while(busy<4&&todo.size){const[s,jobs]=todo.entries().next().value;todo.delete(s);busy++;
+  sheet(s).then(createImageBitmap).then(b=>{for(const[cv,i]of jobs){if(cv.dataset.i!=i)continue;const k=i%PER;cv.width=cv.height=PX;cv.getContext('2d').drawImage(b,k%SIDE*PX,Math.floor(k/SIDE)*PX,PX,PX,0,0,PX,PX)}b.close()}).catch(()=>{}).finally(()=>{busy--;pump()})}};
+const near=new IntersectionObserver(es=>{for(const e of es){const cv=e.target.firstChild.firstChild,i=e.target.dataset.i;if(e.isIntersecting){cv.dataset.i=i;paint(cv,+i)}else if(cv.dataset.i){delete cv.dataset.i;cv.width=cv.height=1}}},{rootMargin:'500px'});
+const hue=c=>Math.round(cats.indexOf(c)*137.5+20)%360;
+const card=i=>{const m=all[i],b=document.createElement('button'),p=document.createElement('span'),t=document.createElement('b'),s=document.createElement('small'),cv=document.createElement('canvas');
+  b.type='button';b.className='card'+(picks.has(file(m))?' on':'');b.dataset.i=i;p.className='pic';p.style.setProperty('--h',hue(m[C]));cv.width=cv.height=1;p.append(cv);t.textContent=m[N];s.textContent=from(m);b.append(p,t,s);near.observe(b);return b};
+const more=()=>{$('grid').append(...found.slice(n,want).map(card));n=Math.min(want,found.length)};
+
+const hit=(s,w)=>w.length>3?s.includes(w):s.includes(' '+w)||(w.length===3&&s.includes(w+' '));
+const forms=w=>w.length>3&&w.endsWith('s')?[w,w.slice(0,-1),...(w.endsWith('es')?[w.slice(0,-2)]:[])]:[w];
+const run=()=>{
+  const ws=norm(st.q).split(/\s+/).filter(Boolean).map(forms),[lo,hi]=st.tri?st.tri.split('-').map(Number):[0,Infinity],by={},rank=[];let list=[];
+  all.forEach((m,i)=>{
+    if(st.src&&st.src!==m[K]&&st.src!==m[K]+m[G])return;
+    if(st.fmt&&(st.fmt==='b'?!m[B]:st.fmt!==m[K]))return;
+    if(m[R]<lo||m[R]>=hi||(st.anim&&!m[A].length))return;
+    if(!ws.every(f=>f.some(w=>hit(text[i],w))))return;
+    by[m[C]]=(by[m[C]]||0)+1;by['']=(by['']||0)+1;
+    if(st.cat&&m[C]!==st.cat)return;
+    list.push(i);
+    if(ws.length)rank[i]=ws.reduce((a,f)=>a+(f.some(w=>names[i].includes(' '+w+' '))?0:f.some(w=>names[i].includes(' '+w))?1:f.some(w=>hit(names[i],w))?2:4),0)*100+names[i].length;
+  });
+  if(st.sort==='az')list.sort((a,b)=>all[a][N].localeCompare(all[b][N],'en',{numeric:true})||a-b);
+  else if(st.sort)list.sort((a,b)=>(all[a][R]-all[b][R])*(st.sort==='lo'?1:-1)||a-b);
+  else if(ws.length)list.sort((a,b)=>rank[a]-rank[b]||a-b);
+  found=list;
+  near.disconnect();todo.clear();$('grid').textContent='';n=0;more();
+  $('say').textContent=list.length?`${num(list.length)} model${list.length===1?'':'s'}`:'Nothing matches. Try a shorter word or clear the filters.';
+  for(const b of $('cats').children){const c=by[b.dataset.c]||0;b.lastChild.textContent=num(c);b.className=c?'':'none';b.setAttribute('aria-pressed',b.dataset.c===st.cat)}
+  const on=$('cats').querySelector('[aria-pressed=true]');if(on)$('cats').scrollLeft=on.offsetLeft-$('cats').offsetLeft-60;
+  $('anim').setAttribute('aria-pressed',st.anim);
+  $('reset').hidden=!(st.q||st.cat||st.src||st.fmt||st.tri||st.anim);
+};
+const change=()=>{want=STEP;run();const y=$('body').offsetTop-$('q').offsetHeight-24;if(scrollY>y)scrollTo(0,y)};
+const cat=c=>{st.cat=c;const h=c?slug(c):'all';if(location.hash.slice(1)!==h)location.hash=h;change()};
+const fill=()=>{$('q').value=st.q;for(const k of['src','fmt','tri','sort'])$(k).value=st[k]};
+
+const len=v=>v<.995?`${+(v*100).toFixed(v<.1?1:0)} cm`:`${+v.toFixed(1)} m`;
+const show=k=>{open=k;const i=found[k],m=all[i],cv=$('dp').firstChild,rows=[['Category',m[C]],['Size',`${len(m[Z][1])} tall, ${len(m[Z][0])} wide, ${len(m[Z][2])} deep`],['Triangles',num(m[R])],['Format',m[K]==='g'?'GLB':m[B]?'FBX and Blender file':'FBX, no Blender file'],['Animations',m[A].join(', ')],['Tags',m[T].join(', ')],['Path',file(m)]];
+  $('dp').style.setProperty('--h',hue(m[C]));cv.width=PX;cv.dataset.i=i;paint(cv,i);
+  $('dn').textContent=m[N];$('dg').textContent=m[K]==='u'?(m[G]==='General'?'Unity library, general set':'Unity library, from '+m[G]):'GLB library, '+from(m);
+  $('dl').replaceChildren(...rows.filter(r=>r[1]).flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}));
+  $('hub').href=`https://github.com/AleonSC/Model-Storage/${m[K]==='u'?'tree':'blob'}/main/`+file(m).split('/').map(encodeURIComponent).join('/');
+  $('add').textContent=picks.has(file(m))?'Remove from list':'Add to list';
+  $('prev').disabled=k===0;$('next').disabled=k===found.length-1;
+  if(!$('d').open)$('d').showModal()};
+const bar=()=>{$('pick').hidden=!picks.size;document.body.classList.toggle('has',!!picks.size);$('pn').textContent=`${picks.size} in your list`;try{localStorage.modelPicks=JSON.stringify([...picks])}catch{}};
+const copy=async(s,b)=>{const was=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent='Copied';setTimeout(()=>b.textContent=was,1400)}catch{$('ft').value=s;$('f').showModal();$('ft').select()}};
+
+let wait;$('q').addEventListener('input',e=>{st.q=e.target.value;clearTimeout(wait);wait=setTimeout(change,120)});
+for(const k of['src','fmt','tri','sort'])$(k).addEventListener('change',e=>{st[k]=e.target.value;change()});
+$('anim').addEventListener('click',()=>{st.anim=!st.anim;change()});
+$('reset').addEventListener('click',()=>{Object.assign(st,{q:'',src:'',fmt:'',tri:'',anim:false});fill();cat('')});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cat(b.dataset.c)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(found.indexOf(+b.dataset.i))});
+$('prev').addEventListener('click',()=>show(open-1));$('next').addEventListener('click',()=>show(open+1));
+$('d').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&open)show(open-1);if(e.key==='ArrowRight'&&open<found.length-1)show(open+1)});
+$('x').addEventListener('click',()=>$('d').close());$('fx').addEventListener('click',()=>$('f').close());
+$('d').addEventListener('click',e=>{if(e.target===$('d'))$('d').close()});
+$('add').addEventListener('click',()=>{const i=found[open],p=file(all[i]);picks.has(p)?picks.delete(p):picks.add(p);document.querySelector(`.card[data-i="${i}"]`)?.classList.toggle('on',picks.has(p));$('add').textContent=picks.has(p)?'Remove from list':'Add to list';bar()});
+$('path').addEventListener('click',e=>copy(file(all[found[open]]),e.target));
+$('clear').addEventListener('click',()=>{picks.clear();bar();document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'))});
+$('copy').addEventListener('click',e=>copy('Use these models from my Model-Storage repo:\n'+[...picks].join('\n'),e.target));
+const hashCat=()=>cats.find(c=>slug(c)===location.hash.slice(1))||'';
+addEventListener('hashchange',()=>{if(all.length&&hashCat()!==st.cat){st.cat=hashCat();change()}});
+const grow=new IntersectionObserver(e=>{if(e[0].isIntersecting&&n<found.length){want=n+STEP;more();grow.unobserve($('end'));grow.observe($('end'))}},{rootMargin:'900px'});
+
+const start=async old=>{
+  try{const r=await fetch('models.json');if(!r.ok)throw 0;all=await r.json()}catch{$('say').textContent='The models did not load. Reload the page to try again.';return}
+  cats=[...new Set(all.map(m=>m[C]))];names=all.map(m=>' '+norm(m[N])+' ');text=all.map((m,i)=>names[i]+norm([...m[T],m[C],m[G]].join(' '))+' ');
+  const src={u:{},g:{}};for(const m of all)src[m[K]][m[G]]=(src[m[K]][m[G]]||0)+1;
+  const tot=k=>Object.values(src[k]).reduce((a,b)=>a+b,0);
+  for(const[k,l,a]of[['u','Unity library','All Unity models'],['g','GLB library','All GLB packs']]){const o=document.createElement('optgroup');o.label=l;o.append(new Option(`${a} (${num(tot(k))})`,k),...Object.keys(src[k]).sort((x,y)=>x.localeCompare(y)).map(g=>new Option(`${k==='g'?cap(g):g} (${num(src[k][g])})`,k+g)));$('src').append(o)}
+  $('sum').textContent=`All ${num(all.length)} models: ${num(tot('u'))} Unity and ${num(tot('g'))} GLB. Matches the repo as of {{DATE}}.`;
+  $('cats').append(...['',...cats].map(c=>{const b=document.createElement('button'),s=document.createElement('span');b.type='button';b.dataset.c=c;b.append(c||'All models',s);return b}));
+  const ok=new Set(all.map(file));for(const p of[...picks])if(!ok.has(p))picks.delete(p);
+  st.cat=hashCat();if(old&&old.st){Object.assign(st,old.st);want=old.want||STEP}
+  fill();run();bar();grow.observe($('end'));if(old?.y)scrollTo(0,old.y);
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({st:{...st},want:n,y:scrollY}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/tools/node_modules/three/build/three.module.js","three/addons/":"/tools/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Draws a sheet of models for render.mjs: GLB as is, FBX with the Unity materials that build.py read
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const CELL = 256, SRGB = THREE.SRGBColorSpace;
+const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+gl.toneMapping = THREE.NeutralToneMapping;
+gl.setSize(CELL, CELL);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment()).texture;
+scene.environmentIntensity = 0.55;
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.2); sun.position.set(3, 6, 4); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(24, 1, 0.01, 2000);
+
+// Textures named inside an FBX are swapped for one pixel: the Unity materials replace them
+const pixel = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==';
+const manager = new THREE.LoadingManager();
+manager.setURLModifier(u => /^(\/|data:|blob:)/.test(u) && !/\.(png|jpe?g|tga)$/i.test(u) ? u : pixel);
+const glb = new GLTFLoader(), fbx = new FBXLoader(manager), images = new THREE.TextureLoader();
+const url = p => '/' + p.split('/').map(encodeURIComponent).join('/');
+
+const kept = new Map();     // the last 60 textures
+const texture = async t => {
+  const key = t.join();
+  if (!kept.has(key)) {
+    const [path, sx, sy, ox, oy] = t, x = await images.loadAsync(url(path));
+    x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(sx, sy); x.offset.set(ox, oy);
+    x.colorSpace = SRGB; x.anisotropy = 4;
+    kept.set(key, x);
+    if (kept.size > 60) { const [k, old] = kept.entries().next().value; old.dispose(); kept.delete(k); }
+  }
+  return kept.get(key);
+};
+const material = async d => {
+  const m = d.unlit ? new THREE.MeshBasicMaterial() : new THREE.MeshStandardMaterial();
+  m.color.setRGB(d.c[0], d.c[1], d.c[2], SRGB);
+  if (d.map) m.map = await texture(d.map);
+  if (!d.unlit) {
+    m.roughness = Math.max(0.05, d.r); m.metalness = d.m; m.emissive.setRGB(...d.e);
+    if (d.emap) m.emissiveMap = await texture(d.emap);
+  }
+  if (d.tr) { m.transparent = true; m.opacity = d.c[3]; m.depthWrite = false; if (d.add) m.blending = THREE.AdditiveBlending; }
+  if (d.clip) m.alphaTest = d.clip;
+  if (d.two) m.side = THREE.DoubleSide;
+  m.vertexColors = d.vc;
+  return m;
+};
+const loadFbx = async (item, info) => {
+  const o = fbx.parse(await (await fetch(url(item.fbx))).arrayBuffer(), '');
+  const mats = {}, bad = new Set(), drop = [];
+  for (const k in item.mats) mats[k] = await material(item.mats[k]);
+  const swap = (mesh, m) => {
+    const k = mats[m.name];
+    if (!k) { bad.add(m.name); return m; }
+    if (!k.vertexColors || mesh.geometry.attributes.color) return k;
+    const c = k.clone(); c.vertexColors = false; return c;
+  };
+  o.traverse(x => {
+    if (x.isLight || x.isCamera || x.isLine || x.isPoints) drop.push(x);
+    if (!x.isMesh) return;
+    x.material = Array.isArray(x.material) ? x.material.map(m => swap(x, m)) : swap(x, x.material);
+    x.frustumCulled = false;
+  });
+  drop.forEach(x => x.removeFromParent());
+  info.bad = [...bad]; info.unit = o.userData.unitScaleFactor;
+  info.anims = o.animations.map(a => [a.name, +a.duration.toFixed(2)]);
+  return o;
+};
+
+const small = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }).getContext('2d', { willReadFrequently: true });
+const brightness = () => {
+  small.clearRect(0, 0, 64, 64); small.drawImage(gl.domElement, 0, 0, 64, 64);
+  const d = small.getImageData(0, 0, 64, 64).data;
+  let n = 0, sum = 0;
+  for (let j = 3; j < d.length; j += 4) if (d[j] > 60) { n++; sum += (d[j - 3] + d[j - 2] + d[j - 1]) / 3; }
+  return n ? sum / n : 99;
+};
+const draw = async item => {
+  const info = {}, o = item.glb ? (await glb.loadAsync(url(item.glb))).scene : await loadFbx(item, info);
+  scene.add(o); o.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(o, !item.glb), s = box.getBoundingSphere(new THREE.Sphere());
+  info.size = box.getSize(new THREE.Vector3()).toArray();
+  info.tris = 0;
+  o.traverse(x => { if (x.isMesh) info.tris += (x.geometry.index ?? x.geometry.attributes.position).count / 3; });
+  cam.position.copy(s.center).add(new THREE.Vector3(0.62, 0.5, 1).normalize().multiplyScalar(s.radius / Math.sin(Math.PI / 15) * 1.02));
+  cam.near = s.radius / 50; cam.far = s.radius * 20; cam.updateProjectionMatrix(); cam.lookAt(s.center);
+  gl.toneMappingExposure = 1; gl.render(scene, cam);
+  const light = brightness();
+  if (light < 62) {         // very dark models are brightened so they can be made out
+    gl.toneMappingExposure = Math.min(9, (62 / Math.max(light, 1)) ** 1.6); gl.render(scene, cam);
+  }
+  scene.remove(o);
+  o.traverse(x => { x.geometry?.dispose(); x.skeleton?.dispose?.(); [].concat(x.material || []).forEach(m => m.dispose()); });
+  return info;
+};
+window.sprite = async (items, cols = 6) => {
+  const cv = Object.assign(document.createElement('canvas'), { width: cols * CELL, height: Math.ceil(items.length / cols) * CELL }), g = cv.getContext('2d'), infos = [];
+  for (let i = 0; i < items.length; i++) {
+    try { infos.push(await draw(items[i])); g.drawImage(gl.domElement, i % cols * CELL, Math.floor(i / cols) * CELL); }
+    catch (e) { infos.push({ err: String(e) }); }
+  }
+  return [cv.toDataURL('image/webp', 0.8), infos];
+};
+window.ready = true;
+</script>

@@ -30,7 +30,7 @@ There are two libraries. This file covers the GLB one (`packs/`), and `find.py` 
 4. `cd tools && npm i` (once), then `node previews.mjs <pack>`, and **look at the sheet**. Fix what looks wrong. `--anim <name>` shows an animation as frames in `previews/_only_anim.jpg`.
 5. Commit sources, `packs/`, `previews/` and `catalog.json` together.
 
-The user browses both libraries in their "Model Storage browser" artifact (search, filters, a picture of every model). It does not update itself, so after adding models, offer to update it. Its files: `models.json` has one record per line (name, category, `u` Unity or `g` GLB, game or pack, path, tags, size in metres, triangles, animations, 1 if it has a `.blend`), and `img/<n>.webp` holds the pictures in the same order, 36 to a sheet (6 across, 256 px each).
+The user browses both libraries in their "Model Storage browser" artifact (search, filters, a picture of every model). It does not update itself, so after adding models, offer to update it: `python3 tools/browser/build.py` (its docstring has the set-up) writes the page to `export/browser/` (not committed), about 220 files. Look at a few sheets in `img/`, then republish that folder over the artifact. New Unity categories and GLB packs can be given a page category at the top of `build.py`.
 
 `node previews.mjs --gallery` writes a separate, GLB-only web page to `export/gallery/` (not committed). Never publish it over the browser artifact: that would drop the Unity models.
 
